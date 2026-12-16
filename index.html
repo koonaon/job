@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>커리어 리부트 | N년차 직장인을 위한 두 번째 진로 탐색</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Pretendard & Inter -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <!-- Chart.js for Radar & Bar Charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Pretendard', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            200: '#ddd6fe',
+                            300: '#c4b5fd',
+                            400: '#a78bfa',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            800: '#5b21b6',
+                            900: '#4c1d95',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Pretendard', 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-brand-200 selection:text-brand-900">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <button onclick="resetApp()" class="flex items-center gap-2 text-left group">
+                <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-500 flex items-center justify-center text-white font-bold shadow-sm group-hover:scale-105 transition-transform">
+                    R
+                </div>
+                <div>
+                    <span class="font-bold text-slate-900 tracking-tight text-lg">커리어 리부트</span>
+                    <span class="hidden sm:inline-block ml-1.5 text-xs font-medium px-2 py-0.5 rounded-full bg-brand-50 text-brand-700 border border-brand-200/60">N년차 전용</span>
+                </div>
+            </button>
+            <div class="flex items-center gap-2">
+                <span class="text-xs font-medium text-slate-400 hidden sm:inline">2030 직장인 커리어 피벗 진단</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-3xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+        <!-- VIEW 1: LANDING SCREEN -->
+        <section id="view-landing" class="fade-in space-y-8">
+            <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200/70 relative overflow-hidden">
+                <!-- Decorative background blob -->
+                <div class="absolute -top-24 -right-24 w-64 h-64 bg-brand-100 rounded-full blur-3xl opacity-60 pointer-events-none"></div>
+                <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-indigo-100 rounded-full blur-3xl opacity-60 pointer-events-none"></div>
+
+                <div class="relative z-10 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900 text-white text-xs font-semibold tracking-wide">
+                        <span>⏱️ 소요시간 5~7분</span>
+                        <span class="text-slate-400">|</span>
+                        <span>💯 100% 무료 정밀 리포트</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight tracking-tight">
+                        신입 취준생용 검사는 그만.<br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-indigo-600">일해본 사람들을 위한</span> 두 번째 진로 탐색
+                    </h1>
+
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+                        "지금 이 직무가 나랑 정말 맞을까?", "연봉도 중요하지만 내 성향대로 일하고 싶어."<br class="hidden sm:inline">
+                        사회생활을 겪어본 20대 후반~30대 중반 직장인의 <strong>실제 업무 스타일, 핵심 강점, 포기할 수 없는 현실 조건</strong>을 분석해 가장 나다운 다음 커리어 경로를 제안합니다.
+                    </p>
+
+                    <!-- 5 Core Pillars Summary -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/60 flex items-start gap-3">
+                            <span class="text-xl">⚡</span>
+                            <div>
+                                <h3 class="font-bold text-sm text-slate-800">① 업무 수행 스타일 & ② 핵심 강점</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">계획·즉흥·분석·실행·조율 및 성과 창출 역량 진단</p>
+                            </div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/60 flex items-start gap-3">
+                            <span class="text-xl">🏢</span>
+                            <div>
+                                <h3 class="font-bold text-sm text-slate-800">③ 업무 환경 선호 & ④ 직업 가치관</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">자율·안정·협업·변화 선호도와 타협 불가 조건</p>
+                            </div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/60 flex items-start gap-3 sm:col-span-2">
+                            <span class="text-xl">🧭</span>
+                            <div>
+                                <h3 class="font-bold text-sm text-slate-800">⑤ 경력 경험 분석 & 커리어 피벗(Pivot) 방향성</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">현재 경력을 살린 직무 확장 vs 완전히 새로운 분야로의 전환 시뮬레이션</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4">
+                        <button onclick="startDiagnosis()" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 text-white font-bold text-base sm:text-lg shadow-lg shadow-brand-500/25 flex items-center justify-center gap-2 transition-all transform hover:-translate-y-0.5">
+                            <span>무료로 내 커리어 리부트 진단하기</span>
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 2: PROFILE & REALITY CHECK (STEP 0) -->
+        <section id="view-profile" class="hidden fade-in space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/70 space-y-6">
+                <div class="border-b border-slate-100 pb-4">
+                    <span class="text-xs font-bold text-brand-600 bg-brand-50 px-2.5 py-1 rounded-full">STEP 1 / 6 • 기본 배경 및 현실 조건</span>
+                    <h2 class="text-2xl font-bold text-slate-900 mt-2">현재 커리어 상태와 원하는 방향을 알려주세요</h2>
+                    <p class="text-sm text-slate-500 mt-1">입력하신 조건을 바탕으로 현실적인 이직/전직 추천도를 계산합니다.</p>
+                </div>
+
+                <form id="profile-form" onsubmit="submitProfile(event)" class="space-y-6">
+                    <!-- Row 1: 경력 연차, 최종 학력, 전공 계열 -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-1.5">총 사회생활(경력) 연차</label>
+                            <select id="input-exp" required class="w-full p-3 rounded-xl border border-slate-300 bg-white text-slate-800 text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+                                <option value="1~2년차">1~2년차 (주니어 탐색기)</option>
+                                <option value="3~4년차" selected>3~4년차 (첫 이직/커리어 고민기)</option>
+                                <option value="5~7년차">5~7년차 (실무 핵심/방향 재설계기)</option>
+                                <option value="8년차 이상">8년차 이상 (시니어/전문성 확장기)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-1.5">최종 학력</label>
+                            <select id="input-edu" required class="w-full p-3 rounded-xl border border-slate-300 bg-white text-slate-800 text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+                                <option value="고졸/전문학사">고졸 / 전문학사</option>
+                                <option value="학사(4년제)" selected>학사 (4년제 대졸)</option>
+                                <option value="석사 이상">석사 / 박사 이상</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-1.5">전공 계열</label>
+                            <select id="input-major" required class="w-full p-3 rounded-xl border border-slate-300 bg-white text-slate-800 text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+                                <option value="상경/경영/경제">상경 · 경영 · 경제 계열</option>
+                                <option value="인문/어문/철학">인문 · 어문 · 사학 계열</option>
+                                <option value="사회과학/법/행정">사회과학 · 언론 · 법/행정 계열</option>
+                                <option value="공학/IT/컴퓨터">공학 · IT · 컴퓨터 계열</option>
+                                <option value="자연과학/수학/통계">자연과학 · 수학 · 통계 계열</option>
+                                <option value="디자인/예체능/미디어">디자인 · 예체능 · 영상 계열</option>
+                                <option value="의약/보건/바이오">의약 · 보건 · 바이오 계열</option>
+                                <option value="기타/자율전공">기타 / 자율전공</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Row 2: 세분화된 현재(또는 최근) 직무 분야 -->
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-1.5">현재(또는 최근) 주로 담당했던 세부 직무 영역</label>
+                        <select id="input-job" required class="w-full p-3 rounded-xl border border-slate-300 bg-white text-slate-800 text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+                            <optgroup label="기획 · 전략 · PM">
+                                <option value="서비스 기획 / PM·PO">서비스 기획 / 프로덕트 매니저(PM·PO)</option>
+                                <option value="사업 전략 / 신사업 기획">사업 전략 / 경영 기획 / 신사업 개발</option>
+                                <option value="운영 기획 / PMO / 프로세스 관리">서비스 운영 기획 / PMO / 프로세스 관리</option>
+                            </optgroup>
+                            <optgroup label="마케팅 · 콘텐츠 · 커머스">
+                                <option value="퍼포먼스 / 그로스 마케팅">퍼포먼스 마케팅 / 그로스 해킹 / CRM</option>
+                                <option value="브랜드 마케팅 / PR·홍보">브랜드 마케팅 / 캠페인 / PR·대외홍보</option>
+                                <option value="콘텐츠 기획 / 에디터 / SNS 운영">콘텐츠 기획·제작 / 에디터 / 채널 운영</option>
+                                <option value="상품 기획(MD) / 이커머스 운영">상품 기획(MD) / 소싱 / 이커머스 운영</option>
+                            </optgroup>
+                            <optgroup label="영업 · 제휴 · 고객경험">
+                                <option value="B2B 기업 영업 / 솔루션 세일즈">B2B 기업 영업 / 기술·솔루션 세일즈</option>
+                                <option value="B2C 영업 / 제휴·파트너십(BD)">B2C 영업 / 제휴·파트너십 매니저(BD)</option>
+                                <option value="CS / CX(고객경험) / 고객성공(CSM)">CS 운영 / CX(고객경험) 기획 / 고객성공(CSM)</option>
+                            </optgroup>
+                            <optgroup label="IT · 데이터 · 디자인">
+                                <option value="프론트엔드 / 백엔드 / 앱 개발">소프트웨어 개발 (프론트엔드·백엔드·앱)</option>
+                                <option value="데이터 분석 / BI / AI·ML">데이터 분석 / BI / AI·데이터 엔지니어링</option>
+                                <option value="UI·UX 디자인 / 프로덕트 디자인">UI·UX 디자인 / 프로덕트 디자인</option>
+                                <option value="브랜드·그래픽·영상 디자인">브랜드 · 그래픽 · 콘텐츠·영상 디자인</option>
+                            </optgroup>
+                            <optgroup label="경영지원 · 인사 · 재무">
+                                <option value="인사(HR) / 채용 / 조직문화">인사(HRM·HRD) / 리크루팅 / 조직문화</option>
+                                <option value="재무 / 회계 / 세무 / IR">재무 · 회계 · 세무 · 자금 · IR</option>
+                                <option value="총무 / 법무 / 구매·SCM">총무 · 경영지원 / 법무 / 구매·물류(SCM)</option>
+                            </optgroup>
+                            <optgroup label="연구개발 · 전문직 · 기타">
+                                <option value="R&D / 엔지니어링 / 생산·품질관리">R&D / 하드웨어·공정 엔지니어링 / 품질관리(QA/QC)</option>
+                                <option value="교육 / 미디어 / 프리랜서 / 전문직">교육·강사 / 방송·미디어 / 프리랜서 / 전문직</option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <!-- Row 3: 커리어 전환 방향성 (경력 활용 vs 새로운 분야) -->
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">두 번째 진로 탐색의 핵심 방향은 무엇인가요?</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="pivot-mode" value="leverage" class="peer sr-only" checked>
+                                <div class="p-4 rounded-2xl border-2 border-slate-200 peer-checked:border-brand-600 peer-checked:bg-brand-50/50 hover:bg-slate-50 transition-all h-full">
+                                    <div class="text-lg mb-1">🛡️ 경력 살리기</div>
+                                    <div class="font-bold text-sm text-slate-900">기존 경험 최대 활용</div>
+                                    <p class="text-xs text-slate-500 mt-1">연봉과 연차를 지키면서 내 강점이 더 빛나는 인접 직무로 이동</p>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="pivot-mode" value="hybrid" class="peer sr-only">
+                                <div class="p-4 rounded-2xl border-2 border-slate-200 peer-checked:border-brand-600 peer-checked:bg-brand-50/50 hover:bg-slate-50 transition-all h-full">
+                                    <div class="text-lg mb-1">⚖️ 반반 하이브리드</div>
+                                    <div class="font-bold text-sm text-slate-900">경험 + 새 분야 접목</div>
+                                    <p class="text-xs text-slate-500 mt-1">기존 도메인 지식을 무기 삼아 새로운 직무 역할로 확장</p>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="pivot-mode" value="reset" class="peer sr-only">
+                                <div class="p-4 rounded-2xl border-2 border-slate-200 peer-checked:border-brand-600 peer-checked:bg-brand-50/50 hover:bg-slate-50 transition-all h-full">
+                                    <div class="text-lg mb-1">🚀 완전 리셋</div>
+                                    <div class="font-bold text-sm text-slate-900">새로운 분야 도전</div>
+                                    <p class="text-xs text-slate-500 mt-1">지금 직무는 나와 안 맞음! 성향에 딱 맞는 새 직업 탐색</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Row 4: 직장 선택 최우선 순위 (최대 2개 선택) -->
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <label class="block text-sm font-bold text-slate-700">다음 직장을 고를 때 절대 포기 못 하는 조건 (최대 2개)</label>
+                            <span id="priority-count" class="text-xs font-semibold text-brand-600">0/2 선택됨</span>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" id="priority-container">
+                            <button type="button" onclick="togglePriority(this, '돈(연봉/보상)')" class="priority-btn p-3 rounded-xl border border-slate-200 text-left text-sm font-medium text-slate-700 hover:bg-slate-50 transition-all flex items-center gap-2">
+                                <span>💰</span> 돈 (연봉·인센티브)
+                            </button>
+                            <button type="button" onclick="togglePriority(this, '워라밸(정시퇴근)')" class="priority-btn p-3 rounded-xl border border-slate-200 text-left text-sm font-medium text-slate-700 hover:bg-slate-50 transition-all flex items-center gap-2">
+                                <span>🌿</span> 워라밸 (저녁이 있는 삶)
+                            </button>
+                            <button type="button" onclick="togglePriority(this, '근무방식(자율/재택)')" class="priority-btn p-3 rounded-xl border border-slate-200 text-left text-sm font-medium text-slate-700 hover:bg-slate-50 transition-all flex items-center gap-2">
+                                <span>💻</span> 자율 근무 (유연·재택)
+                            </button>
+                            <button type="button" onclick="togglePriority(this, '성장(커리어/학습)')" class="priority-btn p-3 rounded-xl border border-slate-200 text-left text-sm font-medium text-slate-700 hover:bg-slate-50 transition-all flex items-center gap-2">
+                                <span>📈</span> 빠른 성장과 전문성
+                            </button>
+                            <button type="button" onclick="togglePriority(this, '안정성(고용/조직)')" class="priority-btn p-3 rounded-xl border border-slate-200 text-left text-sm font-medium text-slate-700 hover:bg-slate-50 transition-all flex items-center gap-2">
+                                <span>🏰</span> 고용·조직 안정성
+                            </button>
+                            <button type="button" onclick="togglePriority(this, '인정/성취감')" class="priority-btn p-3 rounded-xl border border-slate-200 text-left text-sm font-medium text-slate-700 hover:bg-slate-50 transition-all flex items-center gap-2">
+                                <span>🏆</span> 주도권과 성취감
+                            </button>
+                        </div>
+                        <p id="priority-error" class="hidden text-xs text-rose-500 mt-1.5 font-medium">최소 1개, 최대 2개의 우선순위를 선택해주세요!</p>
+                    </div>
+
+                    <div class="pt-2 flex justify-end">
+                        <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition-all">
+                            <span>본격 업무 성향 테스트 시작하기</span>
+                            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- VIEW 3: ASSESSMENT QUIZ (STEPS 2~6) -->
+        <section id="view-quiz" class="hidden fade-in space-y-6">
+            <!-- Progress Header -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/70 shadow-sm space-y-3">
+                <div class="flex items-center justify-between text-xs sm:text-sm">
+                    <span id="quiz-category-badge" class="font-bold text-brand-700 bg-brand-50 px-3 py-1 rounded-full">
+                        영역 1/5 • 업무 수행 스타일
+                    </span>
+                    <span id="quiz-progress-text" class="font-semibold text-slate-500">1 / 20 문항</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                    <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-brand-500 to-indigo-500 transition-all duration-300 rounded-full" style="width: 5%"></div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200/70 min-h-[340px] flex flex-col justify-between">
+                <div class="space-y-4">
+                    <div class="text-xs font-bold text-slate-400 tracking-wider uppercase" id="quiz-context-hint">
+                        실제 회사에서의 내 모습을 떠올려보세요
+                    </div>
+                    <h2 id="quiz-question-text" class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
+                        질문 텍스트가 여기에 표시됩니다.
+                    </h2>
+                </div>
+
+                <!-- Options Container -->
+                <div id="quiz-options-container" class="space-y-3 mt-8">
+                    <!-- Dynamic buttons injected via JS -->
+                </div>
+
+                <!-- Navigation Footer -->
+                <div class="mt-8 pt-4 border-t border-slate-100 flex items-center justify-between">
+                    <button type="button" id="btn-prev-q" onclick="prevQuestion()" class="text-sm font-medium text-slate-500 hover:text-slate-800 flex items-center gap-1 px-3 py-2 rounded-xl hover:bg-slate-100 transition-colors disabled:opacity-30 disabled:pointer-events-none">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                        <span>이전 문항</span>
+                    </button>
+                    <span class="text-xs text-slate-400">솔직할수록 정확한 커리어 부캐가 나옵니다 😉</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 4: LOADING / ANALYZING SCREEN -->
+        <section id="view-loading" class="hidden fade-in">
+            <div class="bg-white rounded-3xl p-10 sm:p-14 text-center shadow-sm border border-slate-200/70 space-y-6">
+                <div class="relative w-20 h-20 mx-auto">
+                    <div class="absolute inset-0 rounded-full border-4 border-brand-100"></div>
+                    <div class="absolute inset-0 rounded-full border-4 border-brand-600 border-t-transparent animate-spin"></div>
+                    <div class="absolute inset-0 flex items-center justify-center text-2xl">🔍</div>
+                </div>
+                <div class="space-y-2">
+                    <h2 class="text-2xl font-bold text-slate-900">N년차 커리어 DNA 분석 중...</h2>
+                    <p id="loading-status-text" class="text-sm text-slate-500">업무 수행 스타일과 핵심 강점 데이터를 교차 검증하고 있습니다.</p>
+                </div>
+                <div class="max-w-xs mx-auto bg-slate-100 rounded-full h-2 overflow-hidden">
+                    <div id="loading-bar" class="bg-brand-600 h-full transition-all duration-300" style="width: 10%"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 5: FINAL RESULT REPORT -->
+        <section id="view-result" class="hidden fade-in space-y-8">
+            
+            <!-- 1. Fun Persona Hero Card -->
+            <div class="bg-gradient-to-br from-slate-900 via-indigo-950 to-brand-950 text-white rounded-3xl p-6 sm:p-10 shadow-xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-72 h-72 bg-brand-500/20 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <div class="relative z-10 space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-semibold text-brand-200">
+                            당신의 두 번째 커리어 페르소나
+                        </span>
+                        <span id="res-meta-badge" class="text-xs text-slate-300 bg-black/30 px-3 py-1 rounded-full">
+                            3~4년차 • 경력 살리기 모드
+                        </span>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+                        <div id="res-avatar" class="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0 shadow-inner overflow-hidden p-1.5">
+                            <!-- Custom Character SVG injected via JS -->
+                        </div>
+                        <div>
+                            <p id="res-subtitle" class="text-brand-300 font-bold text-sm sm:text-base">
+                                혼돈 속에서 판을 짜는 전략적 해결사
+                            </p>
+                            <h1 id="res-title" class="text-2xl sm:text-4xl font-extrabold tracking-tight mt-1">
+                                여의도의 냉철한 판 설계자
+                            </h1>
+                            <p id="res-catchphrase" class="text-xs sm:text-sm text-slate-300 mt-1.5 italic">
+                                "그래서 결론과 근거가 뭔가요? 정리해서 다시 가져오시죠."
+                            </p>
+                        </div>
+                    </div>
+
+                    <p id="res-summary" class="text-slate-200 text-sm sm:text-base leading-relaxed bg-white/5 p-4 sm:p-5 rounded-2xl border border-white/10">
+                        페르소나 상세 설명이 들어갑니다.
+                    </p>
+
+                    <!-- Keyword Tags -->
+                    <div id="res-tags" class="flex flex-wrap gap-2">
+                        <!-- Dynamic tags -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1.5 Detailed Strengths & Blind Spots (일할 때 강점 & 아쉬운 점 심층 분석) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- 빛나는 핵심 강점 -->
+                <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-sm border border-emerald-200/80 space-y-4">
+                    <div class="flex items-center gap-2.5 border-b border-slate-100 pb-3">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg">
+                            ✨
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-base sm:text-lg">일할 때 빛나는 핵심 강점</h3>
+                            <p class="text-xs text-slate-500">조직에서 당신을 대체 불가능하게 만드는 무기</p>
+                        </div>
+                    </div>
+                    <ul id="res-strengths-list" class="space-y-3 text-xs sm:text-sm text-slate-700">
+                        <!-- Dynamic Strength Items -->
+                    </ul>
+                </div>
+
+                <!-- 주의해야 할 아쉬운 점 & 보완 팁 -->
+                <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-sm border border-amber-200/80 space-y-4">
+                    <div class="flex items-center gap-2.5 border-b border-slate-100 pb-3">
+                        <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg">
+                            🧩
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-base sm:text-lg">일할 때 아쉬운 점 & 보완 팁</h3>
+                            <p class="text-xs text-slate-500">번아웃이나 오해를 부를 수 있는 사각지대</p>
+                        </div>
+                    </div>
+                    <ul id="res-weaknesses-list" class="space-y-3 text-xs sm:text-sm text-slate-700">
+                        <!-- Dynamic Weakness Items -->
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 2. 5-Dimension Visual Dashboard (Charts) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Radar Chart: 업무 스타일 & 강점 밸런스 -->
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/70 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <h3 class="font-bold text-slate-900 text-base">① 업무 수행 스타일 & ② 강점 레이더</h3>
+                        </div>
+                        <p class="text-xs text-slate-500 mb-4">내가 일할 때 가장 자연스럽게 발휘되는 무기입니다.</p>
+                    </div>
+                    <div class="relative w-full h-64">
+                        <canvas id="chart-radar"></canvas>
+                    </div>
+                    <div id="res-style-insight" class="mt-4 p-3.5 rounded-2xl bg-slate-50 text-xs text-slate-700 leading-relaxed border border-slate-200/60">
+                        <!-- Style insight text -->
+                    </div>
+                </div>
+
+                <!-- Bar/Horizontal Chart: 업무 환경 선호도 & 가치관 -->
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/70 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <h3 class="font-bold text-slate-900 text-base">③ 선호 환경 & ④ 핵심 직업 가치관</h3>
+                        </div>
+                        <p class="text-xs text-slate-500 mb-4">이 조건이 충족되어야 번아웃 없이 오래 일합니다.</p>
+                    </div>
+                    <div class="relative w-full h-64">
+                        <canvas id="chart-env"></canvas>
+                    </div>
+                    <div id="res-env-insight" class="mt-4 p-3.5 rounded-2xl bg-slate-50 text-xs text-slate-700 leading-relaxed border border-slate-200/60">
+                        <!-- Env insight text -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. ⑤ 경력 진단 및 번아웃/스트레스 처방전 -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/70 space-y-5">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold">
+                        🩺
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-lg">⑤ 현재 경력 & 직장 스트레스 진단 처방</h3>
+                        <p class="text-xs text-slate-500">응답하신 업무 만족도 및 스트레스 요인 분석 결과입니다.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/60">
+                        <div class="text-xs font-bold text-slate-400 mb-1">현재 이직/변화 시그널</div>
+                        <div id="res-burnout-level" class="text-lg font-extrabold text-rose-600">주의 단계 (피벗 적기)</div>
+                        <p id="res-burnout-desc" class="text-xs text-slate-600 mt-1.5 leading-relaxed">설명</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/60">
+                        <div class="text-xs font-bold text-slate-400 mb-1">나의 핵심 성취 트리거</div>
+                        <div id="res-trigger-title" class="text-lg font-extrabold text-brand-700">주도적 문제 해결</div>
+                        <p id="res-trigger-desc" class="text-xs text-slate-600 mt-1.5 leading-relaxed">설명</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/60">
+                        <div class="text-xs font-bold text-slate-400 mb-1">타협 불가 1순위 조건</div>
+                        <div id="res-priority-title" class="text-lg font-extrabold text-emerald-700">워라밸 & 자율성</div>
+                        <p id="res-priority-desc" class="text-xs text-slate-600 mt-1.5 leading-relaxed">설명</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Customized Second Career Recommendations (경력 활용 vs 새 분야 반영) -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/70 space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+                    <div>
+                        <span id="res-pivot-badge" class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">
+                            경력 살리기 + 성향 매칭 추천
+                        </span>
+                        <h3 class="font-bold text-slate-900 text-xl mt-2">당신을 위한 두 번째 커리어 & 추천 직무 TOP 3</h3>
+                    </div>
+                    <div class="text-xs text-slate-500">
+                        *선택하신 우선순위와 경력 방향을 반영했습니다.
+                    </div>
+                </div>
+
+                <div id="res-jobs-container" class="space-y-4">
+                    <!-- Dynamic Job Cards -->
+                </div>
+
+                <!-- Fun Warning / Avoid Environment -->
+                <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200/70 flex items-start gap-3">
+                    <span class="text-xl">🚨</span>
+                    <div>
+                        <h4 class="font-bold text-sm text-rose-900">이런 회사/직무는 무조건 거르세요! (기피 환경)</h4>
+                        <p id="res-avoid-text" class="text-xs text-rose-700 mt-1 leading-relaxed">
+                            기피 환경 설명
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Action Buttons (Share, Copy, Restart) -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2 pb-8">
+                <button onclick="copyResultSummary()" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md shadow-brand-500/20 flex items-center justify-center gap-2 transition-all">
+                    <i data-lucide="share-2" class="w-4 h-4"></i>
+                    <span>결과 요약 복사해서 공유하기</span>
+                </button>
+                <button onclick="resetApp()" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold text-sm flex items-center justify-center gap-2 transition-all">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    <span>조건 바꿔서 다시 테스트하기</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200/80 bg-white py-6 text-center text-xs text-slate-400">
+        <div class="max-w-3xl mx-auto px-4 space-y-2">
+            <p class="font-medium text-slate-500">커리어 리부트 (Career Reboot) — 2030 N년차 직장인을 위한 두 번째 진로 탐색</p>
+            <p class="text-[11px] text-slate-400">
+                © 2026 Career Reboot Lab. All rights reserved.
+                <button onclick="openMethodologyModal()" class="ml-2 underline decoration-slate-300 hover:text-slate-500 transition-colors">
+                    진단 모델 안내
+                </button>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification (Replaces alert) -->
+    <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-xl text-sm font-medium flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+        <span id="toast-message">클립보드에 복사되었습니다!</span>
+    </div>
+
+    <!-- Methodology Modal -->
+    <div id="modal-methodology" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-5 max-h-[85vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="font-bold text-lg text-slate-900">진단 신뢰도 및 설계 참고 프레임워크</h3>
+                <button onclick="closeMethodologyModal()" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="space-y-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <p>기존의 진로 검사가 사회 경험이 없는 학생에게 초점을 맞췄다면, <strong>커리어 리부트</strong>는 실제 조직 생활을 경험한 20대 후반~30대 중반 직장인의 <strong>'실무 성향'과 '현실적 타협점'</strong>을 입체적으로 분석합니다.</p>
+                <ul class="space-y-2.5 bg-slate-50 p-4 rounded-2xl border border-slate-200/60">
+                    <li><strong>1. 고용24 직업선호도검사:</strong> 개인의 직업 가치관(보상, 자율, 안정, 성취) 및 직무 흥미 유형 매칭 로직 반영</li>
+                    <li><strong>2. 갤럽 강점검사 (CliftonStrengths):</strong> 실행력·영향력·대인관계·전략적 사고 등 성과 창출 핵심 역량 도출</li>
+                    <li><strong>3. 버크만 메소드 (Birkman Method):</strong> 평상시의 업무 행동 스타일과 스트레스를 받을 때의 욕구(환경 선호도) 분리 측정</li>
+                    <li><strong>4. 잡아바 취준BTI:</strong> 직무 상황별 의사결정 방식 및 협업 캐릭터 유형화</li>
+                    <li><strong>5. 드림 직업선호도 진단:</strong> 기존 경력 자산을 활용한 직무 전환(Career Pivot) 적합도 산출</li>
+                </ul>
+            </div>
+            <button onclick="closeMethodologyModal()" class="w-full py-3 rounded-xl bg-slate-900 text-white font-bold text-sm">
+                확인했습니다
+            </button>
+        </div>
+    </div>
+
+    <!-- Application Logic -->
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // ==========================================
+        // 1. STATE MANAGEMENT
+        // ==========================================
+        const state = {
+            profile: {
+                exp: '3~4년차',
+                edu: '학사(4년제)',
+                major: '상경/경영/경제',
+                job: '서비스 기획 / PM·PO',
+                pivotMode: 'leverage', // 'leverage' | 'hybrid' | 'reset'
+                priorities: []
+            },
+            currentQuestionIndex: 0,
+            answers: [], // stores selected option object per question
+            scores: {
+                // ① 업무 수행 스타일
+                style: { plan: 0, improv: 0, analysis: 0, exec: 0, coord: 0 },
+                // ② 업무 강점과 역량
+                strength: { solve: 0, planCap: 0, comm: 0, execCap: 0, creative: 0 },
+                // ③ 업무 환경 선호도
+                env: { autonomy: 0, stability: 0, collab: 0, indep: 0, change: 0 },
+                // ④ 직업 가치관
+                value: { growth: 0, reward: 0, wlb: 0, achieve: 0, recog: 0, stableVal: 0 },
+                // ⑤ 경력 및 경험 분석 (만족도, 번아웃/이직욕구 등)
+                career: { satisfaction: 1, burnout: 1, pivotReady: 1 }
+            }
+        };
+
+        // ==========================================
+        // 2. 20 ASSESSMENT QUESTIONS (5 CORE AREAS)
+        // ==========================================
+        const questions = [
+            // [영역 1] 업무 수행 스타일 (계획형 / 즉흥형 / 분석형 / 실행형 / 조율형) - 4문항
+            {
+                category: "영역 1/5 • 업무 수행 스타일",
+                hint: "새로운 프로젝트가 떨어졌을 때 나의 첫 반응은?",
+                text: "팀에 완전히 새로운 신규 프로젝트가 떨어졌다! 가장 먼저 하는 행동은?",
+                options: [
+                    { text: "전체 일정과 마일스톤, 단계별 체크리스트부터 쪼개서 엑셀/노션에 정리한다.", weights: { style: { plan: 3 }, strength: { planCap: 2 } } },
+                    { text: "일단 관련 레퍼런스와 데이터부터 싹 긁어모아 성공 가능성과 리스크를 분석한다.", weights: { style: { analysis: 3 }, strength: { solve: 2 } } },
+                    { text: "완벽한 계획보다 일단 작게라도 프로토타입이나 초안을 만들어 바로 부딪혀본다.", weights: { style: { exec: 3, improv: 1 }, strength: { execCap: 2 } } },
+                    { text: "유관부서 담당자들과 커피 한잔하며 각 팀의 입장과 필요한 리소스부터 조율한다.", weights: { style: { coord: 3 }, strength: { comm: 2 } } }
+                ]
+            },
+            {
+                category: "영역 1/5 • 업무 수행 스타일",
+                hint: "예상치 못한 변수나 돌발 상황이 발생했을 때",
+                text: "마감을 하루 앞두고 클라이언트(또는 팀장)가 핵심 방향을 180도 수정해달라고 한다.",
+                options: [
+                    { text: "기존 계획을 빠르게 재정비하고 수정 범위에 따른 새 타임라인을 다시 짜서 공유한다.", weights: { style: { plan: 2, coord: 1 }, strength: { planCap: 2 } } },
+                    { text: "왜 방향이 바뀌었는지 근본 원인을 파악해 더 합리적인 대안이 있는지 논리적으로 따져본다.", weights: { style: { analysis: 3 }, strength: { solve: 2 } } },
+                    { text: "한숨 한 번 쉬고 즉흥적으로 아이디어를 재조합해 밤을 새워서라도 마감 안에 쳐낸다.", weights: { style: { improv: 3, exec: 2 }, strength: { execCap: 2 } } },
+                    { text: "디자이너·개발자 등 실무자들을 즉시 소집해 현실적으로 가능한 타협점을 협상한다.", weights: { style: { coord: 3 }, strength: { comm: 2 } } }
+                ]
+            },
+            {
+                category: "영역 1/5 • 업무 수행 스타일",
+                hint: "평소 나의 데스크와 업무 정리 습관",
+                text: "평소 내가 일을 처리하는 리듬과 가장 가까운 모습은?",
+                options: [
+                    { text: "To-Do 리스트의 체크박스를 하나씩 지워나갈 때 가장 큰 쾌감을 느낀다.", weights: { style: { plan: 3, exec: 1 }, env: { stability: 1 } } },
+                    { text: "마감 기한이 다가올수록 초인적인 집중력이 발휘되며 영감이 폭발하는 편이다.", weights: { style: { improv: 3 }, strength: { creative: 2 } } },
+                    { text: "업무의 인과관계와 히스토리가 명확히 문서화되어 있어야 직성이 풀린다.", weights: { style: { analysis: 3, plan: 1 }, env: { indep: 1 } } },
+                    { text: "혼자 끙끙대기보다 주변 동료들과 수시로 아이디어를 주고받으며 방향을 잡아간다.", weights: { style: { coord: 3 }, env: { collab: 2 } } }
+                ]
+            },
+            {
+                category: "영역 1/5 • 업무 수행 스타일",
+                hint: "회의 시간에서의 나의 포지션",
+                text: "1시간째 결론 없이 빙빙 도는 마라톤 회의 시간, 나는 주로 어떤 역할을 하나요?",
+                options: [
+                    { text: "\"자, 지금까지 나온 얘기 정리하면 A안과 B안인데, 각 장단점 비교해보죠\"라며 판을 정리한다.", weights: { style: { analysis: 2, plan: 2 }, strength: { solve: 2 } } },
+                    { text: "\"일단 오늘 오후에 A안으로 작게 테스트해보고 내일 데이터로 결정하시죠!\"라며 액션을 유도한다.", weights: { style: { exec: 3 }, strength: { execCap: 2 } } },
+                    { text: "\"마케팅팀 입장도 맞고 개발팀 우려도 이해되니, 1차 오픈은 이렇게 절충하죠\"라며 중재한다.", weights: { style: { coord: 3 }, strength: { comm: 2 } } },
+                    { text: "\"아예 관점을 바꿔서 완전히 새로운 C안 방식으로 접근해보면 어떨까요?\"라며 판을 뒤집는다.", weights: { style: { improv: 2 }, strength: { creative: 3 } } }
+                ]
+            },
+
+            // [영역 2] 업무 강점과 역량 (문제해결 / 기획 / 커뮤니케이션 / 실행 / 창의성) - 4문항
+            {
+                category: "영역 2/5 • 업무 강점과 역량",
+                hint: "회사에서 은근히 자주 듣는 칭찬",
+                text: "동료나 상사에게 가장 자주 듣거나 스스로 인정하는 나의 필살기는?",
+                options: [
+                    { text: "\"와, 이걸 이렇게 깔끔하게 구조화해서 기획안으로 뽑아왔네?\"", weights: { strength: { planCap: 3 }, style: { plan: 1 } } },
+                    { text: "\"다들 막혀서 쩔쩔매던 병목 문제를 기가 막히게 찾아서 해결했네!\"", weights: { strength: { solve: 3 }, style: { analysis: 1 } } },
+                    { text: "\"저 까다로운 유관부서/클라이언트를 어떻게 설득해서 오케이를 받아냈어?\"", weights: { strength: { comm: 3 }, style: { coord: 1 } } },
+                    { text: "\"남들은 생각도 못 한 신선한 컨셉인데? 감각 진짜 좋다!\"", weights: { strength: { creative: 3 }, style: { improv: 1 } } }
+                ]
+            },
+            {
+                category: "영역 2/5 • 업무 강점과 역량",
+                hint: "가장 시간 가는 줄 모르고 몰입하는 순간",
+                text: "야근을 해도(혹은 퇴근 후에도) 뇌가 팽팽 돌아가며 도파민이 도는 업무는?",
+                options: [
+                    { text: "흩어진 데이터와 고객 피드백 속에서 숨은 패턴과 문제 원인을 파헤칠 때", weights: { strength: { solve: 3 }, style: { analysis: 2 } } },
+                    { text: "백지 상태에서 새로운 서비스·캠페인·사업의 전체 그림과 스토리를 구상할 때", weights: { strength: { planCap: 2, creative: 2 } } },
+                    { text: "목표 수치를 달성하기 위해 빠르게 실행하고 실시간 매출/전환 숫자가 올라갈 때", weights: { strength: { execCap: 3 }, value: { achieve: 2 } } },
+                    { text: "여러 사람과 브레인스토밍하고 관계를 넓히며 시너지를 만들어낼 때", weights: { strength: { comm: 3 }, env: { collab: 2 } } }
+                ]
+            },
+            {
+                category: "영역 2/5 • 업무 강점과 역량",
+                hint: "경쟁 PT나 중요한 제안서를 준비할 때",
+                text: "회사 명운이 걸린 중요한 제안이나 발표를 준비한다면 내가 가장 자신 있는 파트는?",
+                options: [
+                    { text: "시장 현황부터 타겟 분석, 기대 효과까지 빈틈없는 논리 구조와 장표 설계", weights: { strength: { planCap: 3, solve: 1 } } },
+                    { text: "청중의 마음을 한 번에 사로잡는 파격적인 오프닝과 차별화된 핵심 컨셉 도출", weights: { strength: { creative: 3 } } },
+                    { text: "실제 발표 무대에 서서 상대방의 반응을 읽으며 설득력 있게 질문에 대처하는 것", weights: { strength: { comm: 3 } } },
+                    { text: "제안서 내용이 실제 현장에서 차질 없이 구현되도록 실행 리소스와 일정을 세팅하는 것", weights: { strength: { execCap: 3 } } }
+                ]
+            },
+            {
+                category: "영역 2/5 • 업무 강점과 역량",
+                hint: "내가 가장 힘들어하는 업무 유형 (역추적)",
+                text: "반대로, 하루 종일 이것만 시키면 퇴사 욕구가 치솟는 최악의 업무는?",
+                options: [
+                    { text: "목적이나 근거도 없이 매뉴얼대로 숫자만 옮겨 적는 단순 반복 영혼 없는 작업", weights: { strength: { solve: 2, creative: 2 }, env: { autonomy: 2 } } },
+                    { text: "실행은 안 하고 매일 똑같은 탁상공론 회의와 보고서 수정만 반복하는 것", weights: { strength: { execCap: 3 }, style: { exec: 2 } } },
+                    { text: "하루 종일 아무 말도 안 하고 혼자 골방에서 코딩/문서 작업만 파야 하는 것", weights: { strength: { comm: 2 }, env: { collab: 3 } } },
+                    { text: "일정이나 가이드라인 없이 '알아서 센스 있게 해와'라고 던져주는 모호한 업무", weights: { strength: { planCap: 2 }, env: { stability: 2 } } }
+                ]
+            },
+
+            // [영역 3] 업무 환경 선호도 (자율성 / 안정성 / 협업 / 독립성 / 변화) - 4문항
+            {
+                category: "영역 3/5 • 업무 환경 선호도",
+                hint: "이상적인 근무 방식과 조직 문화",
+                text: "내가 최고의 퍼포먼스를 낼 수 있는 꿈의 근무 환경은 어떤 모습인가요?",
+                options: [
+                    { text: "출퇴근 시간·장소 터치 없이 결과물로만 평가받는 100% 자율 근무제", weights: { env: { autonomy: 3, indep: 1 }, value: { wlb: 1 } } },
+                    { text: "역할과 책임(R&R), 업무 프로세스가 명확히 잡혀 있어 예측 가능한 안정적 시스템", weights: { env: { stability: 3 }, value: { stableVal: 2 } } },
+                    { text: "수평적인 분위기에서 동료들과 수시로 아이디어를 나누고 함께 성장하는 팀워크", weights: { env: { collab: 3 }, value: { growth: 1 } } },
+                    { text: "새로운 시도와 실험을 장려하고, 빠르게 변화하며 성취감을 맛볼 수 있는 역동적 환경", weights: { env: { change: 3, autonomy: 1 }, value: { achieve: 2 } } }
+                ]
+            },
+            {
+                category: "영역 3/5 • 업무 환경 선호도",
+                hint: "업무 협업 방식에 대한 솔직한 속마음",
+                text: "프로젝트를 진행할 때 협업과 개인 업무의 황금 비율은 어느 쪽인가요?",
+                options: [
+                    { text: "목표만 합의되면 내 파트는 내가 처음부터 끝까지 온전히 책임지고 혼자 파는 게 편하다.", weights: { env: { indep: 3, autonomy: 2 } } },
+                    { text: "기획부터 피드백까지 팀원들과 긴밀하게 호흡을 맞추며 같이 만들어가는 게 좋다.", weights: { env: { collab: 3 } } },
+                    { text: "전체적인 가이드라인과 정기 체크인만 있다면, 세부 실행은 자율적으로 하고 싶다.", weights: { env: { autonomy: 2, stability: 1 } } },
+                    { text: "상황에 따라 새로운 팀, 새로운 툴, 새로운 방식으로 계속 세팅이 바뀌는 게 재밌다.", weights: { env: { change: 3 } } }
+                ]
+            },
+            {
+                category: "영역 3/5 • 업무 환경 선호도",
+                hint: "리더십 스타일에 대한 선호",
+                text: "함께 일할 때 가장 시너지가 잘 나는 상사(리더)의 유형은?",
+                options: [
+                    { text: "\"방향은 이렇고, 구체적인 방법은 OO님 편한 대로 알아서 해보세요\"라며 믿고 맡기는 리더", weights: { env: { autonomy: 3 } } },
+                    { text: "\"우선순위는 1, 2, 3번이고 기한은 금요일까지입니다\"라며 명확한 기준을 주는 리더", weights: { env: { stability: 3 } } },
+                    { text: "\"이 부분 같이 고민해볼까요?\"라며 수시로 소통하고 막힌 부분을 함께 풀어주는 리더", weights: { env: { collab: 3 } } },
+                    { text: "\"실패해도 좋으니 기존에 안 해본 파격적인 시도를 해봅시다\"라며 판을 깔아주는 리더", weights: { env: { change: 3 } } }
+                ]
+            },
+            {
+                category: "영역 3/5 • 업무 환경 선호도",
+                hint: "회사의 규모와 성장 단계 선호",
+                text: "지금 이직 제안을 받는다면, 마음이 가장 끌리는 회사의 모습은?",
+                options: [
+                    { text: "복리후생과 시스템이 탄탄하고 정년이 보장되는 대기업·공기업·안정적 중견기업", weights: { env: { stability: 3 }, value: { stableVal: 3 } } },
+                    { text: "빠르게 성장하며 내 역량을 마음껏 시험하고 스톡옵션/인센티브를 노릴 수 있는 스케일업 기업", weights: { env: { change: 3 }, value: { growth: 2, reward: 2 } } },
+                    { text: "내 전문성을 독립적으로 인정받으며 유연근무·원격근무가 가능한 외국계·테크 기업", weights: { env: { autonomy: 3, indep: 2 }, value: { wlb: 2 } } },
+                    { text: "사람들이 좋고 사내 문화가 따뜻해 서로 으쌰으쌰하며 일할 수 있는 조직", weights: { env: { collab: 3 } } }
+                ]
+            },
+
+            // [영역 4] 직업 가치관 (성장 / 보상 / 워라밸 / 성취 / 인정 / 안정) - 4문항
+            {
+                category: "영역 4/5 • 직업 가치관",
+                hint: "연봉 협상 및 오퍼 레터 비교 상황",
+                text: "두 곳의 회사에서 동시에 합격 통보를 받았다! 어디로 갈 것인가?",
+                options: [
+                    { text: "야근이 좀 있더라도 연봉을 25% 이상 파격적으로 올려주고 성과급이 확실한 A사", weights: { value: { reward: 3, achieve: 1 } } },
+                    { text: "연봉은 현재와 비슷하지만 칼퇴근 보장에 재택근무와 휴가가 자유로운 B사", weights: { value: { wlb: 3 }, env: { autonomy: 1 } } },
+                    { text: "업계 최고 수준의 동료들과 일하며 내 시장 가치를 2배로 키울 수 있는 C사", weights: { value: { growth: 3 } } },
+                    { text: "망할 걱정 없는 탄탄한 재무구조와 업계 최고 수준의 안정적 복지를 갖춘 D사", weights: { value: { stableVal: 3 }, env: { stability: 1 } } }
+                ]
+            },
+            {
+                category: "영역 4/5 • 직업 가치관",
+                hint: "직장 생활에서 가장 뿌듯했던 순간",
+                text: "지난 사회생활을 돌아봤을 때, '아, 내가 일할 맛 난다!' 싶었던 순간은 언제였나요?",
+                options: [
+                    { text: "내가 주도한 프로젝트가 대박이 나서 경영진과 동료들에게 공개적으로 인정받았을 때", weights: { value: { recog: 3, achieve: 2 } } },
+                    { text: "어제보다 오늘 더 전문성이 쌓였고, 이전엔 못 풀던 어려운 문제를 거뜬히 해냈을 때", weights: { value: { growth: 3 } } },
+                    { text: "성과급이나 연봉 인상으로 내 노력에 대한 확실한 금전적 보상이 통장에 찍혔을 때", weights: { value: { reward: 3 } } },
+                    { text: "업무를 완벽히 끝내고 정시 퇴근해 내 취미, 운동, 가족과 온전한 저녁을 보냈을 때", weights: { value: { wlb: 3 } } }
+                ]
+            },
+            {
+                category: "영역 4/5 • 직업 가치관",
+                hint: "5년 뒤 내가 바라는 커리어 모습",
+                text: "5년 뒤, 30대 중후반(또는 40대)이 된 나의 커리어 이상향은 어떤 모습인가요?",
+                options: [
+                    { text: "해당 분야에서 이름만 대면 알 만한 대체 불가능한 스페셜리스트·전문가", weights: { value: { growth: 2, recog: 2 }, env: { indep: 1 } } },
+                    { text: "조직의 핵심 의사결정을 내리고 팀을 이끄는 리더·C레벨 또는 창업가", weights: { value: { achieve: 3, reward: 2 } } },
+                    { text: "경제적 여유와 안정적인 직장을 바탕으로 일과 삶의 균형을 완벽히 누리는 삶", weights: { value: { wlb: 2, stableVal: 2 } } },
+                    { text: "회사 타이틀 없이도 내 이름과 콘텐츠, 기술만으로 돈을 벌 수 있는 자유로운 N잡러·프리랜서", weights: { env: { autonomy: 3, indep: 2 }, value: { reward: 1 } } }
+                ]
+            },
+            {
+                category: "영역 4/5 • 직업 가치관",
+                hint: "직장에서 가장 참기 힘든 부당함",
+                text: "회사 생활 중 '이건 진짜 선 넘었지, 이직해야겠다'고 결심하게 만드는 결정적 계기는?",
+                options: [
+                    { text: "성과는 내가 다 냈는데 보상은 쥐꼬리만 하고, 공은 윗사람이 가로챌 때", weights: { value: { reward: 2, recog: 3 } } },
+                    { text: "배울 점도 없고 1년 전이나 지금이나 똑같은 물경력이 되어간다는 느낌이 들 때", weights: { value: { growth: 3 } } },
+                    { text: "주말·밤낮없는 연락과 무리한 야근으로 내 개인 삶과 건강이 무너질 때", weights: { value: { wlb: 3 } } },
+                    { text: "회사의 비전이 불투명하고 구조조정이나 잦은 정책 변경으로 고용이 불안할 때", weights: { value: { stableVal: 3 } } }
+                ]
+            },
+
+            // [영역 5] 경력 및 경험 분석 (업무 만족도 / 스트레스 요인 / 이직 욕구) - 4문항
+            {
+                category: "영역 5/5 • 경력 및 경험 분석",
+                hint: "현재(또는 최근) 직장 생활의 솔직한 온도 체크",
+                text: "일요일 저녁 8시, 내일 출근을 앞둔 나의 솔직한 심리 상태는?",
+                options: [
+                    { text: "특별한 불만은 없지만, '이 일을 3년 더 하면 내가 뭘 남길 수 있을까?' 막막하다.", weights: { career: { burnout: 1, pivotReady: 2 }, value: { growth: 1 } } },
+                    { text: "월요일 아침이 오는 게 숨이 막히고, 회사 메신저 알림 소리만 들어도 스트레스가 치민다.", weights: { career: { burnout: 3, pivotReady: 3 } } },
+                    { text: "일은 할 만하고 성과도 내고 있지만, 더 좋은 조건과 새로운 자극을 찾아 점프하고 싶다.", weights: { career: { satisfaction: 2, pivotReady: 2 } } },
+                    { text: "전반적으로 만족스럽지만, 내 성향에 100% 맞는 최적의 직무가 무엇인지 객관적으로 확인하고 싶다.", weights: { career: { satisfaction: 3, pivotReady: 1 } } }
+                ]
+            },
+            {
+                category: "영역 5/5 • 경력 및 경험 분석",
+                hint: "지금까지 쌓아온 경력 자산에 대한 생각",
+                text: "지금까지 해온 업무 경험을 돌아볼 때 가장 크게 느끼는 감정은?",
+                options: [
+                    { text: "쌓아온 도메인 지식과 실무 노하우가 아깝다. 이걸 살려서 더 유리한 포지션으로 가고 싶다.", weights: { career: { satisfaction: 2 }, style: { plan: 1 } } },
+                    { text: "일하는 방식 자체는 나랑 잘 맞는데, 지금 산업군이나 회사 문화가 나랑 안 맞는 것 같다.", weights: { career: { burnout: 1, pivotReady: 2 } } },
+                    { text: "연차만 쌓였지 내 적성과 맞지 않는 옷을 억지로 입고 버텨온 느낌이라 직무 전환이 간절하다.", weights: { career: { burnout: 2, pivotReady: 3 } } },
+                    { text: "실무는 충분히 익혔으니 이제는 기획·전략·리딩 등 한 단계 확장된 역할을 맡고 싶다.", weights: { career: { satisfaction: 2 }, value: { growth: 2 } } }
+                ]
+            },
+            {
+                category: "영역 5/5 • 경력 및 경험 분석",
+                hint: "직장 내 스트레스 유발 1순위 트리거",
+                text: "실제 회사 생활을 하면서 나의 에너지를 가장 빠르게 방전시켰던 주범은?",
+                options: [
+                    { text: "끝없는 감정노동과 비합리적인 사람(상사·고객·타부서)과의 소모적인 갈등", weights: { career: { burnout: 2 }, env: { indep: 2 } } },
+                    { text: "가시적인 성과나 피드백 없이 밑 빠진 독에 물 붓기처럼 반복되는 루틴 업무", weights: { career: { burnout: 2 }, value: { achieve: 2 } } },
+                    { text: "과도한 업무량과 잦은 야근, 언제 닥칠지 모르는 급박한 마감 압박", weights: { career: { burnout: 3 }, value: { wlb: 2 } } },
+                    { text: "나의 아이디어와 주도권이 묵살되고 시키는 대로만 해야 하는 수동적인 환경", weights: { career: { burnout: 2 }, env: { autonomy: 2 } } }
+                ]
+            },
+            {
+                category: "영역 5/5 • 경력 및 경험 분석",
+                hint: "두 번째 커리어 도전을 위한 현실적 준비도",
+                text: "만약 지금과 다른 새로운 직무나 환경으로 이동하게 된다면, 나의 적응 전략은?",
+                options: [
+                    { text: "기존 경력에서 검증된 핵심 역량(문제해결·소통 등)을 앞세워 연봉을 지키며 연착륙한다.", weights: { career: { pivotReady: 2 }, style: { plan: 1 } } },
+                    { text: "필요한 최신 툴(데이터·AI·기획 등)을 빠르게 학습해 포트폴리오를 만들어 돌파한다.", weights: { career: { pivotReady: 3 }, style: { exec: 1 } } },
+                    { text: "현직자 네트워킹과 커뮤니티를 통해 생생한 정보를 얻고 기회를 연결한다.", weights: { career: { pivotReady: 2 }, style: { coord: 1 } } },
+                    { text: "당장 퇴사하기보다 사이드 프로젝트나 자격증으로 충분히 검증한 뒤 안전하게 이동한다.", weights: { career: { pivotReady: 1 }, env: { stability: 2 } } }
+                ]
+            }
+        ];
+
+        // ==========================================
+        // 3. PERSONA & JOB DATABASE (Fun, Detailed & Illustrated)
+        // ==========================================
+        const personas = {
+            strategist: {
+                avatarSvg: `
+                    <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="bg-strat" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#312e81"/>
+                                <stop offset="100%" stop-color="#4f46e5"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="120" height="120" rx="24" fill="url(#bg-strat)"/>
+                        <!-- Subtle Grid -->
+                        <path d="M20 0 V120 M60 0 V120 M100 0 V120 M0 30 H120 M0 90 H120" stroke="#818cf8" stroke-width="0.6" opacity="0.25"/>
+                        <!-- Shoulders / Blazer -->
+                        <path d="M24 120 C24 94, 96 94, 96 120 Z" fill="#1e1b4b"/>
+                        <path d="M48 96 L60 116 L72 96 Z" fill="#e0e7ff"/>
+                        <!-- Neck & Head -->
+                        <rect x="52" y="76" width="16" height="22" rx="6" fill="#fed7aa"/>
+                        <rect x="38" y="34" width="44" height="48" rx="20" fill="#ffedd5"/>
+                        <!-- Sleek Hair -->
+                        <path d="M36 52 C36 26, 84 26, 84 52 C84 40, 72 34, 60 36 C48 38, 38 44, 36 52 Z" fill="#0f172a"/>
+                        <!-- Smart Glasses -->
+                        <rect x="42" y="52" width="15" height="11" rx="3" fill="rgba(255,255,255,0.2)" stroke="#1e293b" stroke-width="2.5"/>
+                        <rect x="63" y="52" width="15" height="11" rx="3" fill="rgba(255,255,255,0.2)" stroke="#1e293b" stroke-width="2.5"/>
+                        <line x1="57" y1="57" x2="63" y2="57" stroke="#1e293b" stroke-width="2.5"/>
+                        <!-- Eyes & Confident Smirk -->
+                        <circle cx="49.5" cy="57.5" r="2" fill="#0f172a"/>
+                        <circle cx="70.5" cy="57.5" r="2" fill="#0f172a"/>
+                        <path d="M54 71 Q60 74 67 70" stroke="#9a3412" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                        <!-- Floating Chess Knight / Strategy Icon -->
+                        <circle cx="94" cy="28" r="13" fill="#6366f1" stroke="#c7d2fe" stroke-width="1.5"/>
+                        <text x="94" y="33" font-size="14" text-anchor="middle" fill="#ffffff">♟️</text>
+                    </svg>
+                `,
+                subtitle: "혼돈 속에서 판을 짜는 전략적 설계자",
+                title: "여의도의 냉철한 판 설계자",
+                catchphrase: "\"그래서 핵심 근거와 다음 액션 플랜이 뭔가요? 구조부터 다시 잡죠.\"",
+                summary: "감정보다 데이터와 논리, 뜬구름 잡는 구호보다 명확한 로드맵을 선호합니다. 팀원들이 눈앞의 불을 끄느라 허덕일 때 한 발 물러서서 '불이 나는 근본 구조'를 꿰뚫어 보는 능력이 탁월합니다. 불필요한 야근과 비효율을 혐오하며, 명확한 권한과 체계가 주어질 때 조직 내 대체 불가능한 브레인으로 활약합니다.",
+                tags: ["#구조화장인", "#근거중심", "#삽질방지위원회", "#큰그림설계자", "#논리정연"],
+                strengths: [
+                    { title: "복잡한 문제의 핵심(Root Cause) 도출", desc: "중구난방으로 얽힌 이슈와 데이터를 빠르고 깔끔하게 구조화해 의사결정의 기준점을 세웁니다." },
+                    { title: "리스크 사전 차단 및 완벽한 로드맵 설계", desc: "프로젝트 시작 전 발생할 수 있는 변수와 병목 구간을 미리 예측해 실패 확률을 획기적으로 낮춥니다." },
+                    { title: "감정에 휘둘리지 않는 객관적 판단력", desc: "위기 상황에서도 냉정함을 유지하며 팩트와 숫자를 기반으로 설득력 있는 대안을 제시합니다." }
+                ],
+                weaknesses: [
+                    { title: "완벽한 설계를 기다리다 실행 타이밍 지연", desc: "논리와 근거가 100% 충족될 때까지 고민하느라 빠르게 치고 나가야 할 때 주저할 수 있습니다. (보완: 70% 확신이면 먼저 테스트해보기!)" },
+                    { title: "의도치 않은 '팩폭'으로 동료의 심리적 위축 유발", desc: "효율과 논리를 중시하다 보니 과정상의 감정적 공감을 생략해 차갑다는 인상을 줄 수 있습니다. (보완: 피드백 전 5초 공감 멘트 추가)" },
+                    { title: "비논리적인 상사·조직 문화에 대한 극심한 스트레스", desc: "납득되지 않는 지시를 받으면 내적 동기가 급격히 식어버리는 경향이 있습니다." }
+                ],
+                avoid: "목적 없이 '일단 야근해서 채워보자'는 주먹구구식 조직, 데이터 없이 임원의 감으로만 방향이 매일 바뀌는 회사에서는 영혼이 빠르게 탈탈 털립니다.",
+                jobs: {
+                    leverage: [
+                        { role: "프로덕트 매니저 (PM) / 서비스 전략 기획", match: "98%", reason: "기존 직무의 도메인 지식을 바탕으로 고객 문제를 정의하고 서비스 로드맵을 설계하는 최적의 포지션입니다.", weapon: "문제 구조화 능력 + 도메인 실무 이해도", action: "기존 프로젝트에서 '지표를 개선하거나 프로세스를 바꾼 경험'을 숫자로 정리해 포트폴리오화하세요." },
+                        { role: "비즈니스 애널리스트 (BA) / 사업개발 전략", match: "93%", reason: "시장 데이터와 수익 구조를 분석해 경영진의 핵심 의사결정을 돕는 전략 참모 역할입니다.", weapon: "논리적 리서치 + 수익 모델 설계 역량", action: "SQL 기초나 BI 툴(Tableau 등) 활용 능력을 얹으면 연봉 점프 폭이 훨씬 커집니다." },
+                        { role: "프로세스 혁신(PI) / PMO 매니저", match: "89%", reason: "조직 내 비효율적인 일하는 방식을 뜯어고치고 전사 프로젝트의 표준 체계를 구축합니다.", weapon: "리스크 관리 + 유관부서 일정·R&R 설계력", action: "기존 업무에서 매뉴얼을 만들거나 협업 툴(Notion, Jira 등)을 도입한 사례를 강조하세요." }
+                    ],
+                    hybrid: [
+                        { role: "데이터 기반 그로스 마케터 / CRM 전략가", match: "95%", reason: "기존 실무 감각에 데이터 분석 역량을 더해 고객 유입부터 재구매까지 전환 퍼널을 최적화합니다.", weapon: "가설 검증 사고방식 + 현업 고객 이해도", action: "GA4, Amplitude 등 프로덕트 분석 툴 자격이나 사이드 프로젝트 경험을 추가해보세요." },
+                        { role: "B2B 솔루션 컨설턴트 / 프리세일즈", match: "91%", reason: "고객사의 비즈니스 페인포인트를 진단하고 최적의 시스템과 해결책을 설계해 제안하는 전문가입니다.", weapon: "현업 실무 언어 구사력 + 논리적 제안 능력", action: "내가 겪어본 산업군의 IT·SaaS 기업을 타겟팅하면 도메인 전문가로 대우받을 수 있습니다." },
+                        { role: "프로덕트 오너 (PO)", match: "88%", reason: "작은 조직의 CEO처럼 하나의 제품/서비스의 기획부터 수익화까지 전권을 쥐고 리드합니다.", weapon: "우선순위 결정력 + 데이터 기반 의사결정", action: "작은 기능 단위의 지표 개선 사이클(가설-실행-회고) 경험을 어필하세요." }
+                    ],
+                    reset: [
+                        { role: "데이터 분석가 (Data Analyst)", match: "94%", reason: "사람 상대보다 숫자와 패턴 속에서 비즈니스 인사이트를 발굴하는 일에 몰입할 수 있습니다.", weapon: "집요한 원인 분석력 + 논리적 해석 능력", action: "국비/부트캠프보다 실제 비즈니스 문제를 SQL과 Python으로 풀어본 미니 프로젝트 2개가 핵심입니다." },
+                        { role: "UX 리서처 / 정보설계(IA) 전문가", match: "90%", reason: "사용자 행동 데이터를 심층 분석해 가장 직관적이고 논리적인 서비스 구조를 설계합니다.", weapon: "객관적 관찰력 + 체계적인 분류·구조화 역량", action: "기존에 쓰던 앱의 불편함을 분석하고 개선 와이어프레임을 설계한 리포트를 만들어보세요." },
+                        { role: "기업가치 평가 / 리서치 애널리스트", match: "86%", reason: "철저한 산업 리서치와 재무·데이터 분석력을 바탕으로 투자 인사이트를 도출하는 전문 영역입니다.", weapon: "거시적 시야 + 팩트 검증 및 보고서 작성력", action: "관심 산업군에 대한 심층 산업 분석 리포트를 블로그나 브런치에 연재하며 전문성을 증명하세요." }
+                    ]
+                }
+            },
+            bulldozer: {
+                avatarSvg: `
+                    <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="bg-bull" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#9a3412"/>
+                                <stop offset="100%" stop-color="#ea580c"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="120" height="120" rx="24" fill="url(#bg-bull)"/>
+                        <!-- Dynamic Speed Lines -->
+                        <line x1="10" y1="25" x2="40" y2="25" stroke="#fed7aa" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+                        <line x1="15" y1="40" x2="32" y2="40" stroke="#fed7aa" stroke-width="2" stroke-linecap="round" opacity="0.3"/>
+                        <!-- Hoodie / Casual Jacket -->
+                        <path d="M22 120 C22 92, 98 92, 98 120 Z" fill="#1e293b"/>
+                        <path d="M44 94 L60 118 L76 94 Z" fill="#f97316"/>
+                        <!-- Neck & Head -->
+                        <rect x="52" y="75" width="16" height="22" rx="6" fill="#fed7aa"/>
+                        <rect x="38" y="34" width="44" height="48" rx="19" fill="#ffedd5"/>
+                        <!-- Spiky Energetic Hair -->
+                        <path d="M35 50 L39 30 L50 36 L60 24 L70 36 L81 30 L85 50 C80 42, 40 42, 35 50 Z" fill="#1e293b"/>
+                        <!-- Determined Eyebrows & Eyes -->
+                        <path d="M43 49 L55 52" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+                        <path d="M77 49 L65 52" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+                        <circle cx="49" cy="57" r="2.5" fill="#0f172a"/>
+                        <circle cx="71" cy="57" r="2.5" fill="#0f172a"/>
+                        <!-- Bold Grin -->
+                        <path d="M50 69 Q60 78 70 69 Z" fill="#ffffff" stroke="#9a3412" stroke-width="1.8"/>
+                        <!-- Floating Rocket Badge -->
+                        <circle cx="94" cy="28" r="13" fill="#fb923c" stroke="#ffedd5" stroke-width="1.5"/>
+                        <text x="94" y="33" font-size="14" text-anchor="middle">🚀</text>
+                    </svg>
+                `,
+                subtitle: "말보다 숫자와 결과로 증명하는 행동대장",
+                title: "판교의 불도저 해결사",
+                catchphrase: "\"회의는 15분이면 충분합니다. 일단 오늘 안에 테스트하고 숫자로 보시죠!\"",
+                summary: "탁상공론과 끝없는 회의만 이어지면 좀이 쑤시는 타고난 실행가입니다. 완벽한 계획서를 쓰느라 시간을 버리기보다, 빠르게 초안을 실행하고 시장의 피드백을 받아 돌파구를 찾아냅니다. 책임과 권한이 명확히 주어지고 성과에 따른 보상이 확실한 환경에서 팀 전체를 견인하는 엔진 역할을 합니다.",
+                tags: ["#추진력만렙", "#결과로말함", "#병목파괴자", "#실행이곧답이다", "#승부사기질"],
+                strengths: [
+                    { title: "압도적인 실행 속도와 돌파력", desc: "남들이 리스크를 따지며 망설일 때 이미 프로토타입을 만들고 시장 반응을 확인해 결과를 냅니다." },
+                    { title: "목표 달성 집착과 높은 오너십", desc: "맡은 일은 어떤 장애물이 있어도 끝까지 완수해내며, 매출·전환율 등 실질적인 숫자를 만들어냅니다." },
+                    { title: "위기 상황에서의 빠른 태세 전환", desc: "계획이 틀어져도 당황하지 않고 즉각 플랜 B를 가동해 피해를 최소화하고 기회를 포착합니다." }
+                ],
+                weaknesses: [
+                    { title: "디테일 누락 및 '일단 고!'로 인한 재작업 리스크", desc: "속도를 우선시하다 보니 사소한 예외 케이스나 사전 합의 과정을 놓쳐 나중에 수습할 일이 생길 수 있습니다. (보완: 실행 전 필수 체크리스트 3개만 확인하기)" },
+                    { title: "속도가 느린 동료에 대한 답답함 표출", desc: "신중한 성향의 팀원들을 보며 '왜 이렇게 뜸을 들이지?'라며 조급해하거나 혼자 다 떠안으려 합니다. (보완: 역할 분담 시 마감 기한을 명확히 합의하기)" },
+                    { title: "루틴한 유지·보수 업무에서의 급격한 흥미 저하", desc: "이미 안정화된 시스템을 관리만 하는 역할에서는 에너지를 잃고 쉽게 지루해합니다." }
+                ],
+                avoid: "결재 단계가 7단계인 보수적인 조직, 열심히 성과를 내도 연봉이 똑같은 연공서열제 회사, '전례가 없어서 안 된다'는 말을 입에 달고 사는 조직은 피하세요.",
+                jobs: {
+                    leverage: [
+                        { role: "그로스 리드 / 퍼포먼스 마케팅 총괄", match: "97%", reason: "가설을 세우자마자 즉시 캠페인을 집행하고 ROAS와 전환율로 성과를 증명하는 직무입니다.", weapon: "빠른 A/B 테스트 실행력 + 숫자 집착", action: "직접 집행한 캠페인이나 프로젝트의 전후 지표 변화(매출, 효율 개선율)를 핵심 무기로 내세우세요." },
+                        { role: "사업개발 (BD) / 신사업 런칭 매니저", match: "94%", reason: "0에서 1을 만드는 초기 세팅과 시장 돌파를 주도하며 빠르게 결과물을 만들어냅니다.", weapon: "개척 정신 + 높은 오너십과 추진력", action: "맨땅에서 새로운 거래처, 채널, 혹은 신규 기능을 런칭했던 경험을 스토리텔링하세요." },
+                        { role: "B2B 세일즈 매니저 / 어카운트 이그제큐티브(AE)", match: "90%", reason: "명확한 목표 쿼터를 달성하고 성과급(인센티브)으로 보상을 극대화할 수 있습니다.", weapon: "승부사 기질 + 고객 니즈 즉시 해결력", action: "목표 초과 달성 기록과 어려운 딜을 성사시킨 협상 사례를 중심으로 이력서를 구성하세요." }
+                    ],
+                    hybrid: [
+                        { role: "테크니컬 PM / 애자일 스크럼 마스터", match: "93%", reason: "개발·디자인 팀과 호흡하며 짧은 스프린트 단위로 제품을 시장에 빠르게 내놓는 역할입니다.", weapon: "병목 제거 능력 + 현업 도메인 실무 감각", action: "유관부서 간 일정을 단축시키거나 출시 속도를 높였던 협업 사례를 어필하세요." },
+                        { role: "커머스 MD / 카테고리 매니저", match: "90%", reason: "트렌드를 읽고 상품을 소싱·기획해 실시간 매출 순위를 끌어올리는 역동적인 직무입니다.", weapon: "빠른 시장 판단력 + 매출 드라이브 역량", action: "특정 시즌이나 트렌드를 포착해 빠른 실행으로 성과를 낸 경험을 연결해보세요." },
+                        { role: "파트너십 / 제휴 총괄 매니저", match: "87%", reason: "외부 기업과의 제휴 딜을 공격적으로 성사시켜 비즈니스의 외연을 빠르게 확장합니다.", weapon: "적극적인 아웃바운드 추진력 + 협상 감각", action: "기존 인적 네트워크나 외부 협력사를 활용해 시너지를 냈던 경험을 정리하세요." }
+                    ],
+                    reset: [
+                        { role: "프로덕트 빌더 / 노코드·AI 자동화 전문가", match: "92%", reason: "복잡한 개발 지식 없이도 AI와 노코드 툴을 활용해 아이디어를 며칠 만에 실제 서비스로 구현합니다.", weapon: "초고속 실행력 + 문제 해결 중심 사고", action: "Bubble, Make, Cursor 등 AI·노코드 툴로 실제 작동하는 MVP를 2~3개 만들어 포트폴리오로 제출하세요." },
+                        { role: "창업가 / 초기 스타트업 Co-founder", match: "89%", reason: "내 비즈니스를 직접 굴리며 실행력과 승부욕, 보상 욕구를 100% 발산할 수 있습니다.", weapon: "불도저 같은 돌파력 + 위기 대처 능력", action: "퇴사 전 주말을 이용해 작게 유료 고객 10명을 모아보는 스몰 비즈니스 검증부터 시작해보세요." },
+                        { role: "자산관리 / 기업 금융 컨설턴트", match: "85%", reason: "발로 뛰는 실행력과 결과 중심 보상이 확실한 전문 세일즈·컨설팅 영역입니다.", weapon: "목표 달성 에너지 + 고객 신뢰 확보력", action: "관련 금융 자격 취득과 함께 기존 직장인 네트워크를 초기 고객 기반으로 활용해보세요." }
+                    ]
+                }
+            },
+            connector: {
+                avatarSvg: `
+                    <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="bg-conn" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#065f46"/>
+                                <stop offset="100%" stop-color="#10b981"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="120" height="120" rx="24" fill="url(#bg-conn)"/>
+                        <!-- Warm Connecting Circles -->
+                        <circle cx="24" cy="30" r="16" fill="#6ee7b7" opacity="0.2"/>
+                        <circle cx="96" cy="85" r="22" fill="#6ee7b7" opacity="0.2"/>
+                        <!-- Soft Knit Sweater -->
+                        <path d="M24 120 C24 94, 96 94, 96 120 Z" fill="#fef3c7"/>
+                        <path d="M46 95 Q60 108 74 95" stroke="#d97706" stroke-width="2.5" fill="none"/>
+                        <!-- Neck & Head -->
+                        <rect x="52" y="75" width="16" height="22" rx="6" fill="#fed7aa"/>
+                        <rect x="38" y="34" width="44" height="48" rx="21" fill="#ffedd5"/>
+                        <!-- Friendly Wavy Hair -->
+                        <path d="M35 54 C33 28, 87 28, 85 54 C83 42, 73 36, 60 36 C47 36, 37 42, 35 54 Z" fill="#451a03"/>
+                        <!-- Warm Smiling Eyes & Rosy Cheeks -->
+                        <path d="M44 56 Q49 51 54 56" stroke="#1e293b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                        <path d="M66 56 Q71 51 76 56" stroke="#1e293b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                        <circle cx="43" cy="63" r="3.5" fill="#fda4af" opacity="0.6"/>
+                        <circle cx="77" cy="63" r="3.5" fill="#fda4af" opacity="0.6"/>
+                        <path d="M52 68 Q60 76 68 68" stroke="#9a3412" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+                        <!-- Floating Handshake Badge -->
+                        <circle cx="94" cy="28" r="13" fill="#34d399" stroke="#ecfdf5" stroke-width="1.5"/>
+                        <text x="94" y="33" font-size="14" text-anchor="middle">🤝</text>
+                    </svg>
+                `,
+                subtitle: "사람과 부서를 연결해 시너지를 내는 윤활유",
+                title: "성수동의 마당발 조율러",
+                catchphrase: "\"각 팀 입장은 충분히 이해했어요. 서로 윈윈할 수 있는 중간 지점을 찾아보죠!\"",
+                summary: "개발자, 디자이너, 마케터, 경영진 등 서로 다른 언어를 쓰는 사람들 사이에서 핵심 맥락을 번역하고 합의를 이끌어내는 커뮤니케이션 능력자입니다. 혼자 골방에 박혀 모니터만 보는 일보다 다양한 이해관계자와 호흡하며 프로젝트를 굴릴 때 압도적인 에너지와 성과를 냅니다.",
+                tags: ["#협업의신", "#갈등조율자", "#설득장인", "#인간비타민", "#네트워킹달인"],
+                strengths: [
+                    { title: "이해관계자 간 갈등 중재 및 합의 도출", desc: "부서 이기주의로 꽉 막힌 상황에서도 상대방의 숨은 니즈를 파악해 모두가 납득하는 타협안을 만듭니다." },
+                    { title: "높은 심리적 안전감과 라포(신뢰) 형성", desc: "처음 보는 클라이언트나 타 부서 동료도 금방 내 편으로 만드는 친화력과 경청 능력을 갖췄습니다." },
+                    { title: "프로젝트 전체 흐름을 읽는 조율 감각", desc: "누가 어디서 막혀 있는지 빠르게 캐치해 리소스를 연결하고 팀 전체의 완주율을 높입니다." }
+                ],
+                weaknesses: [
+                    { title: "모두를 만족시키려다 내 업무와 에너지가 소진됨", desc: "거절을 잘 못 하고 주변 부탁을 다 들어주다 정작 내 핵심 성과를 챙길 시간이 부족해질 수 있습니다. (보완: '안 되는 이유'를 정중히 거절하는 연습)" },
+                    { title: "갈등 회피 성향으로 인한 의사결정 지연", desc: "좋은 게 좋은 거라는 식으로 넘어가려다 명확한 선을 그어야 할 타이밍을 놓칠 수 있습니다. (보완: 합의가 안 될 땐 기준과 데이터로 결단 내리기)" },
+                    { title: "고립된 개인 플레이 직무에서의 극심한 외로움", desc: "피드백이나 소통 없이 혼자 문서나 코드만 파야 하는 환경에서는 업무 의욕이 급격히 떨어집니다." }
+                ],
+                avoid: "하루 종일 모니터만 보며 말 한마디 안 하는 고립된 직무, 사내 정치가 심하고 서로 헐뜯으며 책임을 떠넘기는 폐쇄적인 조직은 피해야 합니다.",
+                jobs: {
+                    leverage: [
+                        { role: "프로젝트 매니저 (PMO) / 크로스펑셔널 리드", match: "97%", reason: "여러 유관부서의 이해관계를 조율해 대형 프로젝트를 완주시키는 핵심 컨트롤타워입니다.", weapon: "갈등 조율력 + 전사 협업 네트워크 구축 역량", action: "여러 부서가 얽힌 복잡한 프로젝트를 일정 내에 성공적으로 조율했던 사례를 강조하세요." },
+                        { role: "HR 비즈니스 파트너 (HRBP) / 조직문화 매니저", match: "93%", reason: "구성원과 경영진 사이의 가교가 되어 일하기 좋은 조직과 인재 성장을 설계합니다.", weapon: "공감 경청 능력 + 조직 내 심리적 맥락 파악력", action: "팀 내 온보딩 개선, 사내 커뮤니케이션 활성화, 채용 면접관 등으로 활약한 경험을 연결하세요." },
+                        { role: "B2B 엔터프라이즈 영업 / 고객성공매니저(CSM)", match: "91%", reason: "핵심 고객사와 깊은 신뢰를 구축하고 장기적인 파트너십 및 재계약을 이끕니다.", weapon: "탁월한 라포 형성력 + 고객 니즈 번역 능력", action: "고객 불만을 해결해 장기 충성 고객으로 전환시켰던 구체적 에피소드를 준비하세요." }
+                    ],
+                    hybrid: [
+                        { role: "브랜드 파트너십 / 콜라보레이션 마케터", match: "94%", reason: "다양한 브랜드·크리에이터를 연결해 화제성 있는 제휴 캠페인을 기획·실행합니다.", weapon: "네트워킹 감각 + 윈윈(Win-Win) 제안 설계력", action: "외부 업체나 타 팀과 협업해 공동 프로모션을 성공시킨 경험을 포트폴리오로 정리하세요." },
+                        { role: "커뮤니티 빌더 / 대외협력(PR) 매니저", match: "90%", reason: "회사의 열성 팬덤을 만들고 언론·외부 기관과 우호적인 네트워크를 구축합니다.", weapon: "사람을 모으는 매력 + 메시지 전달력", action: "사내외 스터디, 모임, SNS 커뮤니티를 직접 운영하거나 활성화한 경험을 어필하세요." },
+                        { role: "테크 리크루터 / 헤드헌터", match: "88%", reason: "사람의 강점과 커리어 욕구를 파악하고 최적의 조직과 연결해주며 높은 보람과 보상을 얻습니다.", weapon: "인재 감별안 + 후보자 설득 및 관계 유지력", action: "기존 직무의 현업 지식을 보유한 '도메인 특화 리크루터'로 포지셔닝하면 경쟁력이 매우 높습니다." }
+                    ],
+                    reset: [
+                        { role: "기업 교육 퍼실리테이터 / 커리어 코치", match: "93%", reason: "사람들의 잠재력을 끌어내고 워크숍과 코칭을 통해 성장과 변화를 돕는 전문가입니다.", weapon: "따뜻한 통찰력 + 그룹 다이나믹 리딩 역량", action: "코칭 자격 취득 및 지인·주니어 대상 커리어 멘토링/워크숍 진행 기록을 쌓아보세요." },
+                        { role: "CX(고객경험) 전략 기획자", match: "89%", reason: "고객의 목소리(VoC)를 수집해 개발·기획·운영 부서와 소통하며 서비스 경험을 혁신합니다.", weapon: "고객 공감 능력 + 유관부서 설득·개선 추진력", action: "고객 여정 지도(Customer Journey Map)를 그려 불편 지점을 개선해본 케이스 스터디를 만드세요." },
+                        { role: "이벤트·컨퍼런스 총괄 프로듀서", match: "86%", reason: "수많은 연사, 스폰서, 참가자를 조율해 성공적인 오프라인/온라인 행사를 만듭니다.", weapon: "현장 조율 능력 + 위기 상황 커뮤니케이션", action: "사내 행사, 세미나, 페스티벌 등 크고 작은 이벤트를 기획·운영했던 경험을 정리해보세요." }
+                    ]
+                }
+            },
+            creator: {
+                avatarSvg: `
+                    <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="bg-crea" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#701a75"/>
+                                <stop offset="100%" stop-color="#db2777"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="120" height="120" rx="24" fill="url(#bg-crea)"/>
+                        <!-- Sparkles -->
+                        <path d="M25 25 L27 31 L33 33 L27 35 L25 41 L23 35 L17 33 L23 31 Z" fill="#fbcfe8" opacity="0.7"/>
+                        <circle cx="95" cy="92" r="4" fill="#f472b6" opacity="0.6"/>
+                        <!-- Trendy Layered Outfit -->
+                        <path d="M24 120 C24 94, 96 94, 96 120 Z" fill="#18181b"/>
+                        <circle cx="60" cy="108" r="8" fill="#ec4899"/>
+                        <!-- Neck & Head -->
+                        <rect x="52" y="75" width="16" height="22" rx="6" fill="#fed7aa"/>
+                        <rect x="38" y="34" width="44" height="48" rx="20" fill="#ffedd5"/>
+                        <!-- Stylish Beret & Hair -->
+                        <path d="M36 52 C36 32, 84 32, 84 52 Z" fill="#27272a"/>
+                        <ellipse cx="64" cy="31" rx="26" ry="10" transform="rotate(-10 64 31)" fill="#f43f5e"/>
+                        <!-- Expressive Eyes & Playful Smile -->
+                        <circle cx="49" cy="57" r="2.6" fill="#18181b"/>
+                        <circle cx="71" cy="57" r="2.6" fill="#18181b"/>
+                        <circle cx="50" cy="56" r="0.9" fill="#ffffff"/>
+                        <circle cx="72" cy="56" r="0.9" fill="#ffffff"/>
+                        <path d="M53 69 Q61 75 68 67" stroke="#9f1239" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+                        <!-- Floating Palette / Spark Badge -->
+                        <circle cx="94" cy="28" r="13" fill="#ec4899" stroke="#fce7f3" stroke-width="1.5"/>
+                        <text x="94" y="33" font-size="14" text-anchor="middle">🎨</text>
+                    </svg>
+                `,
+                subtitle: "남들과 다른 시선으로 새로운 판을 여는 개척자",
+                title: "홍대의 힙한 아이디어 뱅크",
+                catchphrase: "\"다들 똑같이 하는 방식 말고, 사람들이 진짜 반응할 새로운 컨셉으로 가보죠!\"",
+                summary: "정해진 틀과 뻔한 매뉴얼을 거부합니다. 남들이 당연하게 여기는 현상에서 새로운 트렌드와 컨셉을 뽑아내는 감각이 뛰어납니다. 출퇴근 시간이나 방식에 얽매이지 않고 나만의 자율성이 보장될 때 밤을 새워서라도 폭발적인 몰입력을 보여주는 크리에이터 기질의 소유자입니다.",
+                tags: ["#관점의전환", "#자율성필수", "#컨셉장인", "#틀깨기전문", "#감각적몰입"],
+                strengths: [
+                    { title: "남다른 관점 전환과 독창적 컨셉 도출", desc: "기존 시장의 문법을 비틀어 사람들의 시선을 사로잡는 신선한 기획과 스토리텔링을 만들어냅니다." },
+                    { title: "트렌드 캐칭과 빠른 인사이트 연결", desc: "문화, 기술, 소비자 심리의 미세한 변화를 가장 먼저 포착해 업무 아이디어를 입히는 감각이 탁월합니다." },
+                    { title: "흥미가 꽂혔을 때 발휘되는 초집중 몰입", desc: "자율성이 부여된 프로젝트에서는 누구도 시키지 않아도 스스로 퀄리티의 한계를 끌어올립니다." }
+                ],
+                weaknesses: [
+                    { title: "아이디어 확산 후 마무리·디테일 관리의 어려움", desc: "새로운 판을 벌리는 건 재밌지만, 이후 반복적인 운영과 정산·문서화 단계에서 급격히 지칠 수 있습니다. (보완: 꼼꼼한 실행형·계획형 동료와 짝꿍 이루기)" },
+                    { title: "감정과 영감에 따른 업무 컨디션 기복", desc: "관심 없는 단순 반복 업무가 주어지면 평소 실력의 절반도 발휘하지 못할 수 있습니다. (보완: 지루한 업무에도 나만의 작은 실험 요소 넣기)" },
+                    { title: "기존 규칙·보고 체계와의 잦은 마찰", desc: "위계질서가 강하고 보수적인 조직에서는 '튀는 사람'으로 오해받기 쉽습니다." }
+                ],
+                avoid: "복장부터 보고서 폰트까지 사사건건 통제하는 꼰대 조직, '작년 양식 그대로 숫자만 바꿔서 내세요'라고 하는 관료제 회사는 절대 금물입니다.",
+                jobs: {
+                    leverage: [
+                        { role: "브랜드 마케터 / 크리에이티브 디렉터 (CD)", match: "97%", reason: "기존 실무 경험에 감각적인 스토리텔링을 더해 브랜드만의 고유한 팬덤과 색깔을 만듭니다.", weapon: "독창적 컨셉 기획력 + 트렌드 감각", action: "기존 업무에서 캠페인 컨셉을 잡거나 카피·비주얼 변화를 주도해 반응을 얻은 사례를 강조하세요." },
+                        { role: "신규 서비스 컨셉 기획자 / R&D 기획", match: "92%", reason: "시장에 없던 새로운 상품과 사용자 경험을 최초로 구상하는 프론트엔드 기획자입니다.", weapon: "관점의 전환 + 0 to 1 아이데이션 역량", action: "기존 서비스의 한계를 깨는 신규 피처나 신상품 제안서를 포트폴리오로 정리해보세요." },
+                        { role: "콘텐츠 전략가 / IP 비즈니스 기획", match: "90%", reason: "오리지널 콘텐츠와 스토리 IP를 기획해 다양한 채널로 확장하며 부가가치를 창출합니다.", weapon: "스토리텔링 감각 + 대중의 취향 저격력", action: "직접 기획한 콘텐츠의 조회수, 바이럴 지표, 고객 반응 데이터를 중심으로 어필하세요." }
+                    ],
+                    hybrid: [
+                        { role: "프로덕트 디자이너 (UI/UX) / 디자인 시스템 리드", match: "93%", reason: "현업 도메인 이해도를 바탕으로 심미성과 사용성을 모두 잡는 프로덕트를 설계합니다.", weapon: "사용자 공감 감각 + 시각적 문제 해결력", action: "비전공자라도 Figma를 익혀 기존 업무에서 겪은 불편함을 개선한 UI 리디자인 프로젝트를 만들어보세요." },
+                        { role: "생성형 AI 크리에이티브 디렉터 / AI 콘텐츠 전문가", match: "91%", reason: "Midjourney, Runway 등 최신 AI 툴을 활용해 남들보다 10배 빠르게 독창적인 비주얼과 기획을 뽑아냅니다.", weapon: "실험 정신 + 프롬프트·컨셉 디렉팅 감각", action: "AI 툴을 활용해 제작한 브랜드 캠페인 영상이나 이미지 포트폴리오를 SNS에 아카이빙하세요." },
+                        { role: "라이프스타일 · 팝업 공간 기획자", match: "87%", reason: "팝업스토어, 전시, 복합문화공간 등 오프라인에서 사람들의 마음을 훔치는 경험을 연출합니다.", weapon: "공간·경험 연출 감각 + 트렌드 큐레이션", action: "방문했던 팝업이나 공간의 성공 요인을 분석하고 나만의 브랜드 공간 기획안을 작성해보세요." }
+                    ],
+                    reset: [
+                        { role: "1인 크리에이터 / 뉴스레터 · 미디어 창업", match: "94%", reason: "조직의 눈치를 보지 않고 내 취향과 전문 지식을 콘텐츠로 발행하며 개인 브랜드를 구축합니다.", weapon: "자기다움 + 꾸준한 인사이트 큐레이션", action: "퇴사 전 스레드, 인스타그램, 뉴스레터 중 1개 채널을 골라 주 2회 3개월간 발행해보세요." },
+                        { role: "UX 라이터 / 브랜드 카피라이터", match: "90%", reason: "짧은 문장 하나로 고객의 행동을 바꾸고 브랜드의 감성을 전달하는 언어의 마술사입니다.", weapon: "언어 감각 + 상황에 맞는 톤앤매너 설계력", action: "유명 앱의 마이크로카피를 개선해보는 라이팅 케이스 스터디를 만들어 지원하세요." },
+                        { role: "트렌드 에디터 / 라이프스타일 큐레이터", match: "86%", reason: "세상의 변화를 가장 먼저 포착해 매력적인 아티클과 상품으로 큐레이션하는 직업입니다.", weapon: "호기심 + 감각적인 편집·기획력", action: "특정 라이프스타일 카테고리(공간, 미식, 테크 등)에 대한 심층 큐레이션 아카이브를 구축하세요." }
+                    ]
+                }
+            }
+        };
+
+        // ==========================================
+        // 4. UI INTERACTION FUNCTIONS
+        // ==========================================
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-message').textContent = msg;
+            box.classList.remove('opacity-0', 'pointer-events-none');
+            box.classList.add('opacity-100');
+            setTimeout(() => {
+                box.classList.remove('opacity-100');
+                box.classList.add('opacity-0', 'pointer-events-none');
+            }, 2600);
+        }
+
+        function openMethodologyModal() {
+            const modal = document.getElementById('modal-methodology');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeMethodologyModal() {
+            const modal = document.getElementById('modal-methodology');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function switchView(viewId) {
+            ['view-landing', 'view-profile', 'view-quiz', 'view-loading', 'view-result'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            const target = document.getElementById(viewId);
+            target.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function startDiagnosis() {
+            switchView('view-profile');
+        }
+
+        function togglePriority(btn, value) {
+            const idx = state.profile.priorities.indexOf(value);
+            const errorEl = document.getElementById('priority-error');
+            errorEl.classList.add('hidden');
+
+            if (idx > -1) {
+                state.profile.priorities.splice(idx, 1);
+                btn.classList.remove('border-brand-600', 'bg-brand-50', 'text-brand-800', 'font-bold');
+                btn.classList.add('border-slate-200', 'text-slate-700');
+            } else {
+                if (state.profile.priorities.length >= 2) {
+                    showToast("최대 2개까지만 선택할 수 있어요!");
+                    return;
+                }
+                state.profile.priorities.push(value);
+                btn.classList.remove('border-slate-200', 'text-slate-700');
+                btn.classList.add('border-brand-600', 'bg-brand-50', 'text-brand-800', 'font-bold');
+            }
+            document.getElementById('priority-count').textContent = `${state.profile.priorities.length}/2 선택됨`;
+        }
+
+        function submitProfile(e) {
+            e.preventDefault();
+            if (state.profile.priorities.length === 0) {
+                document.getElementById('priority-error').classList.remove('hidden');
+                return;
+            }
+            state.profile.exp = document.getElementById('input-exp').value;
+            state.profile.edu = document.getElementById('input-edu').value;
+            state.profile.major = document.getElementById('input-major').value;
+            state.profile.job = document.getElementById('input-job').value;
+            state.profile.pivotMode = document.querySelector('input[name="pivot-mode"]:checked').value;
+
+            state.currentQuestionIndex = 0;
+            state.answers = new Array(questions.length).fill(null);
+            renderQuestion();
+            switchView('view-quiz');
+        }
+
+        // ==========================================
+        // 5. QUIZ ENGINE
+        // ==========================================
+        function renderQuestion() {
+            const idx = state.currentQuestionIndex;
+            const q = questions[idx];
+            const total = questions.length;
+
+            document.getElementById('quiz-category-badge').textContent = q.category;
+            document.getElementById('quiz-progress-text').textContent = `${idx + 1} / ${total} 문항`;
+            document.getElementById('quiz-progress-bar').style.width = `${((idx + 1) / total) * 100}%`;
+            document.getElementById('quiz-context-hint').textContent = q.hint;
+            document.getElementById('quiz-question-text').textContent = `Q${idx + 1}. ${q.text}`;
+
+            const container = document.getElementById('quiz-options-container');
+            container.innerHTML = '';
+
+            q.options.forEach((opt, optIdx) => {
+                const isSelected = state.answers[idx] === optIdx;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => selectOption(optIdx);
+                btn.className = `w-full text-left p-4 sm:p-5 rounded-2xl border-2 transition-all flex items-center gap-3.5 group ${
+                    isSelected 
+                    ? 'border-brand-600 bg-brand-50/70 text-brand-950 font-bold shadow-sm' 
+                    : 'border-slate-200/80 hover:border-brand-400 hover:bg-slate-50 text-slate-700 font-medium'
+                }`;
+
+                btn.innerHTML = `
+                    <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 transition-colors ${
+                        isSelected ? 'bg-brand-600 text-white' : 'bg-slate-100 text-slate-500 group-hover:bg-brand-100 group-hover:text-brand-700'
+                    }">
+                        ${['A', 'B', 'C', 'D'][optIdx]}
+                    </span>
+                    <span class="text-sm sm:text-base leading-snug">${opt.text}</span>
+                `;
+                container.appendChild(btn);
+            });
+
+            document.getElementById('btn-prev-q').disabled = idx === 0;
+        }
+
+        function selectOption(optIdx) {
+            state.answers[state.currentQuestionIndex] = optIdx;
+            renderQuestion();
+
+            setTimeout(() => {
+                if (state.currentQuestionIndex < questions.length - 1) {
+                    state.currentQuestionIndex++;
+                    renderQuestion();
+                } else {
+                    finishQuiz();
+                }
+            }, 220);
+        }
+
+        function prevQuestion() {
+            if (state.currentQuestionIndex > 0) {
+                state.currentQuestionIndex--;
+                renderQuestion();
+            }
+        }
+
+        // ==========================================
+        // 6. SCORING & REPORT GENERATION
+        // ==========================================
+        let radarChartInstance = null;
+        let envChartInstance = null;
+
+        function finishQuiz() {
+            switchView('view-loading');
+            
+            const statuses = [
+                "① 업무 수행 스타일(계획·즉흥·분석·실행·조율) 매핑 중...",
+                "② 성과 창출 핵심 강점과 사각지대 교차 분석 중...",
+                "③ 스트레스 유발 요인 및 최적 업무 환경 도출 중...",
+                "④ 경력·전공과 선택하신 우선순위 맞춤 직무 매칭 중..."
+            ];
+            
+            let step = 0;
+            const bar = document.getElementById('loading-bar');
+            const statusText = document.getElementById('loading-status-text');
+
+            const interval = setInterval(() => {
+                step++;
+                if (step <= statuses.length) {
+                    statusText.textContent = statuses[step - 1];
+                    bar.style.width = `${step * 25}%`;
+                } else {
+                    clearInterval(interval);
+                    calculateResults();
+                    switchView('view-result');
+                }
+            }, 450);
+        }
+
+        function calculateResults() {
+            // Reset scores
+            state.scores = {
+                style: { plan: 2, improv: 2, analysis: 2, exec: 2, coord: 2 },
+                strength: { solve: 2, planCap: 2, comm: 2, execCap: 2, creative: 2 },
+                env: { autonomy: 2, stability: 2, collab: 2, indep: 2, change: 2 },
+                value: { growth: 2, reward: 2, wlb: 2, achieve: 2, recog: 2, stableVal: 2 },
+                career: { satisfaction: 1, burnout: 1, pivotReady: 1 }
+            };
+
+            // Tally weights
+            questions.forEach((q, qIdx) => {
+                const chosenIdx = state.answers[qIdx];
+                if (chosenIdx === null) return;
+                const weights = q.options[chosenIdx].weights;
+                for (const category in weights) {
+                    for (const key in weights[category]) {
+                        state.scores[category][key] += weights[category][key];
+                    }
+                }
+            });
+
+            // Boost based on explicit user priorities
+            state.profile.priorities.forEach(p => {
+                if (p.includes('돈')) state.scores.value.reward += 4;
+                if (p.includes('워라밸')) state.scores.value.wlb += 4;
+                if (p.includes('근무방식')) state.scores.env.autonomy += 4;
+                if (p.includes('성장')) state.scores.value.growth += 4;
+                if (p.includes('안정성')) state.scores.value.stableVal += 4;
+                if (p.includes('인정')) state.scores.value.recog += 4;
+            });
+
+            // Determine Primary Persona
+            const s = state.scores.style;
+            const st = state.scores.strength;
+            const personaScores = {
+                strategist: s.plan + s.analysis + st.solve + st.planCap,
+                bulldozer: s.exec + s.improv + st.execCap,
+                connector: s.coord + st.comm + state.scores.env.collab,
+                creator: st.creative + s.improv + state.scores.env.change
+            };
+
+            const topPersonaKey = Object.keys(personaScores).reduce((a, b) => personaScores[a] > personaScores[b] ? a : b);
+            const persona = personas[topPersonaKey];
+
+            // Populate Hero Card
+            const modeLabels = {
+                leverage: "경력 살리기 모드",
+                hybrid: "반반 하이브리드 모드",
+                reset: "새로운 분야 도전 모드"
+            };
+            document.getElementById('res-meta-badge').textContent = `${state.profile.exp} • ${state.profile.major} • ${modeLabels[state.profile.pivotMode]}`;
+            document.getElementById('res-avatar').innerHTML = persona.avatarSvg;
+            document.getElementById('res-subtitle').textContent = persona.subtitle;
+            document.getElementById('res-title').textContent = persona.title;
+            document.getElementById('res-catchphrase').textContent = persona.catchphrase;
+            document.getElementById('res-summary').textContent = persona.summary;
+
+            const tagsEl = document.getElementById('res-tags');
+            tagsEl.innerHTML = persona.tags.map(t => `<span class="px-3 py-1 rounded-xl bg-white/10 text-xs font-semibold text-brand-200">${t}</span>`).join('');
+
+            // Populate Detailed Strengths & Weaknesses
+            const strengthsListEl = document.getElementById('res-strengths-list');
+            strengthsListEl.innerHTML = persona.strengths.map(item => `
+                <li class="p-3.5 rounded-2xl bg-emerald-50/60 border border-emerald-100">
+                    <div class="font-bold text-emerald-950 flex items-center gap-1.5">
+                        <span class="text-emerald-600">✔</span> ${item.title}
+                    </div>
+                    <p class="text-xs text-slate-600 mt-1 leading-relaxed">${item.desc}</p>
+                </li>
+            `).join('');
+
+            const weaknessesListEl = document.getElementById('res-weaknesses-list');
+            weaknessesListEl.innerHTML = persona.weaknesses.map(item => `
+                <li class="p-3.5 rounded-2xl bg-amber-50/60 border border-amber-100">
+                    <div class="font-bold text-amber-950 flex items-center gap-1.5">
+                        <span class="text-amber-600">⚡</span> ${item.title}
+                    </div>
+                    <p class="text-xs text-slate-600 mt-1 leading-relaxed">${item.desc}</p>
+                </li>
+            `).join('');
+
+            // Populate Insights
+            const styleNames = { plan: '계획형', improv: '즉흥형', analysis: '분석형', exec: '실행형', coord: '조율형' };
+            const strengthNames = { solve: '문제해결', planCap: '기획력', comm: '커뮤니케이션', execCap: '실행력', creative: '창의성' };
+            const topStyle = Object.keys(s).reduce((a, b) => s[a] > s[b] ? a : b);
+            const topStrength = Object.keys(st).reduce((a, b) => st[a] > st[b] ? a : b);
+
+            document.getElementById('res-style-insight').innerHTML = `
+                💡 <strong>핵심 분석:</strong> 당신은 <strong>[${styleNames[topStyle]}]</strong> 방식으로 일할 때 가장 에너지를 덜 쓰면서, <strong>[${strengthNames[topStrength]}]</strong> 역량으로 팀 내 존재감을 증명하는 타입입니다.
+            `;
+
+            const envNames = { autonomy: '자율성', stability: '안정성', collab: '협업 중심', indep: '독립성', change: '변화·도전' };
+            const topEnv = Object.keys(state.scores.env).reduce((a, b) => state.scores.env[a] > state.scores.env[b] ? a : b);
+            document.getElementById('res-env-insight').innerHTML = `
+                🏢 <strong>최적 환경:</strong> 스트레스 욕구 및 환경 선호 분석 결과, <strong>[${envNames[topEnv]}]</strong>이(가) 보장되는 조직에서 피로도가 급감하고 몰입도가 2배 이상 올라갑니다.
+            `;
+
+            // Populate Career & Burnout Section
+            const burnoutScore = state.scores.career.burnout;
+            const burnoutEl = document.getElementById('res-burnout-level');
+            const burnoutDescEl = document.getElementById('res-burnout-desc');
+            if (burnoutScore >= 6) {
+                burnoutEl.textContent = "🚨 적신호 (즉시 환경 리부트 필요)";
+                burnoutEl.className = "text-base sm:text-lg font-extrabold text-rose-600";
+                burnoutDescEl.textContent = "현재 업무 강도나 방식이 내 성향과 충돌해 에너지가 고갈된 상태입니다. 버티기보다 전략적 탈출이 시급합니다.";
+            } else if (burnoutScore >= 4) {
+                burnoutEl.textContent = "⚠️ 주의 단계 (커리어 피벗 적기)";
+                burnoutEl.className = "text-base sm:text-lg font-extrabold text-amber-600";
+                burnoutDescEl.textContent = "일은 해내고 있지만 성장 정체감이나 갈증이 올라오는 시기입니다. 지금이 몸값을 높여 이동할 골든타임입니다.";
+            } else {
+                burnoutEl.textContent = "✅ 양호 (상향 이동 준비 완료)";
+                burnoutEl.className = "text-base sm:text-lg font-extrabold text-emerald-600";
+                burnoutDescEl.textContent = "기본적인 실무 체력이 탄탄합니다. 조급해하지 말고 내가 원하는 조건에 딱 맞는 상위 포지션을 노려보세요.";
+            }
+
+            document.getElementById('res-trigger-title').textContent = `${strengthNames[topStrength]} & ${envNames[topEnv]}`;
+            document.getElementById('res-trigger-desc').textContent = `내가 가진 '${strengthNames[topStrength]}' 무기를 '${envNames[topEnv]}'이(가) 뒷받침되는 환경에서 쓸 때 최고의 성취감을 느낍니다.`;
+
+            document.getElementById('res-priority-title').textContent = state.profile.priorities.join(' + ');
+            document.getElementById('res-priority-desc').textContent = `이직 면접과 처우 협의 시 이 조건만큼은 절대 양보하지 않는 기준으로 삼으세요.`;
+
+            // Populate Recommended Jobs
+            const pivotBadgeTexts = {
+                leverage: `🛡️ [${state.profile.job}] 경력을 최대한 살린 직무 확장 추천`,
+                hybrid: `⚖️ [${state.profile.job}] 경험에 새 역량을 더한 하이브리드 추천`,
+                reset: `🚀 기존 직무에서 벗어나 성향에 100% 맞춘 새 분야 추천`
+            };
+            document.getElementById('res-pivot-badge').textContent = pivotBadgeTexts[state.profile.pivotMode];
+
+            const jobList = persona.jobs[state.profile.pivotMode];
+            const jobsContainer = document.getElementById('res-jobs-container');
+            jobsContainer.innerHTML = jobList.map((job, idx) => `
+                <div class="p-5 sm:p-6 rounded-2xl border border-slate-200 hover:border-brand-400 bg-slate-50/50 hover:bg-white transition-all space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200/60 pb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="px-2.5 py-1 rounded-lg bg-brand-600 text-white text-xs font-bold shrink-0">TOP ${idx + 1}</span>
+                            <h4 class="font-bold text-base sm:text-lg text-slate-900">${job.role}</h4>
+                        </div>
+                        <div class="flex items-center gap-1.5 self-start sm:self-auto bg-brand-50 px-3 py-1 rounded-full border border-brand-200/60">
+                            <span class="text-xs text-brand-700 font-medium">성향 적합도</span>
+                            <span class="text-sm font-extrabold text-brand-700">${job.match}</span>
+                        </div>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${job.reason}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                        <div class="p-3 rounded-xl bg-white border border-slate-200/70">
+                            <div class="text-[11px] font-bold text-indigo-600 mb-0.5">🛡️ 활용할 수 있는 핵심 무기</div>
+                            <div class="text-xs text-slate-700 font-medium">${job.weapon}</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-white border border-slate-200/70">
+                            <div class="text-[11px] font-bold text-emerald-600 mb-0.5">🎯 이직·전직 실전 액션 플랜</div>
+                            <div class="text-xs text-slate-700">${job.action}</div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('res-avoid-text').textContent = persona.avoid;
+
+            // Render Charts
+            renderCharts();
+        }
+
+        function renderCharts() {
+            const s = state.scores.style;
+            const st = state.scores.strength;
+            const env = state.scores.env;
+            const val = state.scores.value;
+
+            if (radarChartInstance) radarChartInstance.destroy();
+            if (envChartInstance) envChartInstance.destroy();
+
+            // 1. Radar Chart (5 Styles + 5 Strengths combined into 5 core axes)
+            const ctxRadar = document.getElementById('chart-radar').getContext('2d');
+            radarChartInstance = new Chart(ctxRadar, {
+                type: 'radar',
+                data: {
+                    labels: ['계획·구조화', '분석·문제해결', '실행·추진력', '조율·소통력', '즉흥·창의성'],
+                    datasets: [{
+                        label: '나의 업무 역량 스펙트럼',
+                        data: [
+                            s.plan + st.planCap,
+                            s.analysis + st.solve,
+                            s.exec + st.execCap,
+                            s.coord + st.comm,
+                            s.improv + st.creative
+                        ],
+                        backgroundColor: 'rgba(124, 58, 237, 0.18)',
+                        borderColor: 'rgba(124, 58, 237, 1)',
+                        pointBackgroundColor: 'rgba(124, 58, 237, 1)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgba(124, 58, 237, 1)',
+                        borderWidth: 2.5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            beginAtZero: true,
+                            suggestedMax: 16,
+                            ticks: { display: false },
+                            grid: { color: 'rgba(148, 163, 184, 0.2)' },
+                            pointLabels: {
+                                font: { family: 'Pretendard', size: 12, weight: 'bold' },
+                                color: '#334155'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+
+            // 2. Horizontal Bar Chart (Environment & Values)
+            const ctxEnv = document.getElementById('chart-env').getContext('2d');
+            envChartInstance = new Chart(ctxEnv, {
+                type: 'bar',
+                data: {
+                    labels: ['자율성·재택', '보상·연봉', '워라밸·휴식', '성장·전문성', '안정성·체계', '협업·시너지'],
+                    datasets: [{
+                        label: '선호 지수',
+                        data: [
+                            env.autonomy + env.indep,
+                            val.reward * 1.4,
+                            val.wlb * 1.4,
+                            val.growth * 1.4,
+                            env.stability + val.stableVal,
+                            env.collab * 1.4
+                        ],
+                        backgroundColor: [
+                            'rgba(99, 102, 241, 0.85)',
+                            'rgba(16, 185, 129, 0.85)',
+                            'rgba(14, 165, 233, 0.85)',
+                            'rgba(139, 92, 246, 0.85)',
+                            'rgba(100, 116, 139, 0.85)',
+                            'rgba(245, 158, 11, 0.85)'
+                        ],
+                        borderRadius: 8,
+                        barThickness: 18
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            display: false
+                        },
+                        y: {
+                            grid: { display: false },
+                            ticks: {
+                                font: { family: 'Pretendard', size: 12, weight: '600' },
+                                color: '#334155'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+
+        function copyResultSummary() {
+            const title = document.getElementById('res-title').textContent;
+            const subtitle = document.getElementById('res-subtitle').textContent;
+            const topJob = document.querySelector('#res-jobs-container h4').textContent;
+            const priorities = state.profile.priorities.join(', ');
+
+            const textToCopy = `[커리어 리부트 - N년차 두 번째 진로 진단 결과]\n\n✨ 나의 커리어 부캐: ${title} (${subtitle})\n🎯 포기 못 하는 조건: ${priorities}\n💼 추천 1순위 직무: ${topJob}\n\n신입용 검사 말고 일해본 사람을 위한 진짜 커리어 진단 해보세요!`;
+
+            const textarea = document.createElement('textarea');
+            textarea.value = textToCopy;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast("진단 결과 요약이 클립보드에 복사되었습니다!");
+            } catch (err) {
+                showToast("복사에 실패했습니다. 화면을 캡처해 공유해보세요!");
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function resetApp() {
+            state.profile.priorities = [];
+            document.querySelectorAll('.priority-btn').forEach(btn => {
+                btn.classList.remove('border-brand-600', 'bg-brand-50', 'text-brand-800', 'font-bold');
+                btn.classList.add('border-slate-200', 'text-slate-700');
+            });
+            document.getElementById('priority-count').textContent = '0/2 선택됨';
+            switchView('view-landing');
+        }
+    </script>
+</body>
+</html>
